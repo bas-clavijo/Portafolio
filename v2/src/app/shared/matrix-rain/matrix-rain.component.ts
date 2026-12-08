@@ -3,6 +3,7 @@ import {
   ChangeDetectionStrategy,
   Component,
   ElementRef,
+  Input,
   NgZone,
   OnDestroy,
   ViewChild,
@@ -66,8 +67,14 @@ function clamp(value: number, min: number, max: number): number {
   templateUrl: './matrix-rain.component.html',
   styleUrl: './matrix-rain.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
+  host: {
+    '[class.matrix-rain--elevated]': 'elevated',
+  },
 })
 export class MatrixRainComponent implements AfterViewInit, OnDestroy {
+  /** Coloca la lluvia por encima del loader de bienvenida. */
+  @Input() elevated = false;
+
   @ViewChild('canvas', { static: true })
   private canvasRef?: ElementRef<HTMLCanvasElement>;
 

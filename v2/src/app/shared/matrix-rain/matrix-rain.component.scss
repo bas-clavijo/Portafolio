@@ -11,6 +11,14 @@
   pointer-events: none;
 }
 
+/*
+ * Durante el loader la lluvia sube por encima de la pantalla de bienvenida
+ * (z-100) y del ruido global; al terminar vuelve a su capa bajo el header.
+ */
+:host(.matrix-rain--elevated) {
+  z-index: 110;
+}
+
 .matrix-rain__canvas {
   display: block;
   width: 100%;
