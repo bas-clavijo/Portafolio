@@ -1,1 +1,9 @@
-/* About sin estilos locales: usa utilidades de Tailwind. */
+.about-copy strong {
+  font-weight: 500;
+  color: rgb(var(--ink-rgb));
+}
+
+.about-copy em {
+  font-style: normal;
+  color: rgb(var(--polymer-rgb));
+}

@@ -59,6 +59,8 @@
             ],
             "styles": [
               "node_modules/@fontsource-variable/onest/index.css",
+              "node_modules/@fontsource/russo-one/index.css",
+              "node_modules/@fontsource/share-tech-mono/index.css",
               "src/styles.scss"
             ]
           },

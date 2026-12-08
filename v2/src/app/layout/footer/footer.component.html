@@ -1,16 +1,59 @@
-<footer
-  class="opacity-80 m-4 mt-16 w-full mx-auto container lg:max-w-4xl md:max-w-2xl mb-10 flex justify-center"
->
-  <div
-    class="rounded-lg w-full max-w-screen-xl mx-auto md:flex md:items-center md:justify-between py-4"
-  >
-    <span class="text-sm sm:text-center text-zinc-800/90 dark:text-zinc-200/90">
-      © {{ currentYear }}
-      <a
-        href="https://linkedin.com/in/bastian-clavijo-llanten-1a8123260"
-        class="hover:underline"
-        >Bastian clavijo Llanten</a
-      >. Casi todos los derechos reservados
-    </span>
+<footer class="relative mt-24 border-t border-ink/15 bg-panel/35">
+  <div class="hazard-bar h-1 opacity-40" aria-hidden="true"></div>
+
+  <div class="mx-auto w-full max-w-6xl px-4 py-7 sm:px-6 lg:px-8">
+    <div class="flex flex-col gap-5 md:flex-row md:items-center md:justify-between">
+      <p
+        class="max-w-xl font-mono text-[9px] leading-relaxed tracking-[0.18em] text-muted uppercase"
+      >
+        © {{ currentYear }}
+        <a
+          href="https://linkedin.com/in/bastian-clavijo-llanten-1a8123260"
+          class="text-ink underline decoration-ink/25 underline-offset-4 transition hover:text-polymer hover:decoration-polymer"
+          >Bastian clavijo Llanten</a
+        >. Casi todos los derechos reservados
+      </p>
+
+      <div
+        class="flex flex-wrap items-center gap-2 font-mono text-[8px] tracking-[0.18em] text-muted uppercase"
+      >
+        <a
+          routerLink="/scramble-demo"
+          class="group inline-flex items-center gap-1.5 border border-ink/15 px-2.5 py-2 transition hover:border-polymer/50 hover:text-polymer"
+        >
+          Scramble demo
+          <app-icon
+            icon="chevron-right"
+            class="size-3 transition-transform group-hover:translate-x-0.5"
+          ></app-icon>
+        </a>
+
+        <span
+          class="inline-flex items-center gap-1.5 border border-ink/10 px-2.5 py-2"
+        >
+          <span class="relative flex size-1.5" aria-hidden="true">
+            <span
+              class="absolute inline-flex size-full animate-ping rounded-full bg-emerald-400 opacity-50"
+            ></span>
+            <span
+              class="relative inline-flex size-1.5 rounded-full bg-emerald-500"
+            ></span>
+          </span>
+          Online
+        </span>
+
+        <span class="hidden px-1 tracking-[0.2em] sm:inline">
+          Sistema estable <span class="text-polymer">//</span> CL-3826
+        </span>
+      </div>
+    </div>
+
+    <div
+      class="mt-5 flex items-center justify-between gap-4 border-t border-ink/10 pt-3 font-mono text-[8px] tracking-[0.2em] text-muted/70 uppercase"
+    >
+      <span>Protocolo 3826 <span class="text-polymer">//</span> Archivo personal</span>
+      <span class="hidden sm:inline">35°S 71°W — Chile</span>
+      <span>Fin de transmisión</span>
+    </div>
   </div>
 </footer>

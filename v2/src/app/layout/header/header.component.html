@@ -1,34 +1,90 @@
-<header
-  class="fixed top-0 z-10 flex items-center justify-center w-full mx-auto mt-2"
->
-  <nav
-    class="flex px-3 text-sm font-medium rounded-full text-gray-600 dark:text-gray-200 justify-center items-center"
+<header class="fixed inset-x-0 top-0 z-40 px-3 pt-3 sm:px-4">
+  <div
+    class="mx-auto flex w-full max-w-6xl items-center justify-center gap-2 sm:justify-between"
   >
-    @for (item of navItems; track item.title) {
-      @if (item.fragment) {
-        <a
-          class="relative block px-2 py-2 transition hover:text-yellow-500 dark:hover:text-yellow-400"
-          [class.text-yellow-500]="activeSection() === item.fragment"
-          [routerLink]="'/'"
-          [fragment]="item.fragment"
-          [attr.aria-label]="item.label"
-          [attr.aria-current]="
-            activeSection() === item.fragment ? 'location' : null
-          "
-        >
-          {{ item.title }}
-        </a>
-      } @else {
-        <a
-          class="relative block px-2 py-2 transition hover:text-yellow-500 dark:hover:text-yellow-400"
-          [href]="item.href ?? ''"
-          [attr.aria-label]="item.label"
-        >
-          {{ item.title }}
-        </a>
-      }
-    }
+    <a
+      routerLink="/"
+      class="group hidden items-center gap-2.5 border border-ink/15 bg-panel/80 px-2.5 py-1.5 backdrop-blur-md transition hover:border-polymer/50 sm:flex"
+      aria-label="Ir al inicio"
+    >
+      <span
+        class="cut-corner-sm grid size-7 place-items-center bg-polymer font-display text-[9px] leading-none text-white"
+        aria-hidden="true"
+      >
+        BC
+      </span>
+      <span
+        class="hidden font-mono text-[8px] leading-[1.35] tracking-[0.22em] text-muted uppercase md:block"
+      >
+        INSTALACIÓN<br />
+        <span class="text-ink">3826 // SCL</span>
+      </span>
+    </a>
 
-    <app-theme-toggle></app-theme-toggle>
-  </nav>
+    <nav
+      class="relative flex items-center gap-0 border border-ink/15 bg-panel/80 p-1 shadow-[0_18px_40px_-30px_rgb(0_0_0/0.9)] backdrop-blur-md"
+      aria-label="Navegación principal"
+    >
+      @for (item of navItems; track item.title; let i = $index) {
+        @if (item.fragment) {
+          <a
+            class="group relative block px-2.5 py-2 font-mono text-[10px] tracking-[0.14em] text-muted uppercase transition hover:text-ink sm:text-[11px]"
+            [class.text-polymer]="activeSection() === item.fragment"
+            [routerLink]="'/'"
+            [fragment]="item.fragment"
+            [attr.aria-label]="item.label"
+            [attr.aria-current]="
+              activeSection() === item.fragment ? 'location' : null
+            "
+          >
+            <span
+              class="mr-1 hidden text-[8px] tracking-normal opacity-45 sm:inline"
+              >0{{ i + 1 }}</span
+            >
+            {{ item.title }}
+            <span
+              class="absolute inset-x-2 bottom-0.5 h-px origin-left bg-polymer transition-transform duration-300 group-hover:scale-x-100"
+              [class.scale-x-100]="activeSection() === item.fragment"
+              [class.scale-x-0]="activeSection() !== item.fragment"
+              aria-hidden="true"
+            ></span>
+          </a>
+        } @else {
+          <a
+            class="group relative block px-2.5 py-2 font-mono text-[10px] tracking-[0.14em] text-muted uppercase transition hover:text-ink sm:text-[11px]"
+            [href]="item.href ?? ''"
+            [attr.aria-label]="item.label"
+          >
+            <span
+              class="mr-1 hidden text-[8px] tracking-normal opacity-45 sm:inline"
+              >0{{ i + 1 }}</span
+            >
+            {{ item.title }}
+            <span
+              class="absolute inset-x-2 bottom-0.5 h-px origin-left scale-x-0 bg-polymer transition-transform duration-300 group-hover:scale-x-100"
+              aria-hidden="true"
+            ></span>
+          </a>
+        }
+      }
+
+      <span class="mx-1 h-5 w-px bg-ink/15" aria-hidden="true"></span>
+
+      <app-theme-toggle></app-theme-toggle>
+    </nav>
+
+    <div
+      class="hidden w-[8.75rem] items-center justify-end gap-2 border border-ink/10 bg-panel/50 px-3 py-2 font-mono text-[8px] leading-[1.4] tracking-[0.2em] text-muted uppercase backdrop-blur-md lg:flex"
+    >
+      <span class="relative flex size-2" aria-hidden="true">
+        <span
+          class="absolute inline-flex size-full animate-ping rounded-full bg-emerald-400 opacity-50"
+        ></span>
+        <span
+          class="relative inline-flex size-2 rounded-full bg-emerald-500"
+        ></span>
+      </span>
+      <span>EN LÍNEA<br /><span class="text-ink">CL / 2026</span></span>
+    </div>
+  </div>
 </header>

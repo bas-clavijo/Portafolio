@@ -1,46 +1,123 @@
-<app-section-container id="acercade">
-  <app-section-heading title="Acerca de" icon="user-check"></app-section-heading>
+<app-section-container id="acercade" section-class="py-12 md:py-16">
+  <app-section-heading
+    title="Acerca de"
+    icon="user-check"
+    index="03"
+    kicker="Archivo de personal"
+  ></app-section-heading>
 
-  <article
-    class="flex flex-col items-center justify-center gap-8 text-gray-700 dark:text-gray-300 md:flex-row"
-  >
-    <div
-      class="[&>p]:mb-4 [&>p>strong]:text-yellow-500 dark:[&>p>strong]:text-yellow-100 [&>p>strong]:font-normal [&>p>strong]:font-mono text-pretty order-2 md:order-1"
-    >
-      <p>
-        Me llamo Bastián Clavijo Llantén y soy
-        <strong>
-          Ingeniero en Informática y Técnico en Electromecánica.
-        </strong>
-        Mi experiencia abarca tanto el desarrollo de software como el
-        mantenimiento industrial, integrando habilidades en diversos
-        <strong>
-          <em class="italic">
-            lenguajes de programación, bases de datos, y tecnologías de software,
-          </em>
-        </strong>
-        así como en el mantenimiento preventivo y correctivo de equipos
-        electromecánicos.
-      </p>
+  <article class="grid items-start gap-10 md:grid-cols-[280px_minmax(0,1fr)] md:gap-12">
+    <aside class="relative mx-auto w-full max-w-[320px] md:max-w-none">
+      <figure class="tech-panel p-2">
+        <div class="relative aspect-square overflow-hidden bg-raised">
+          <img
+            width="800"
+            height="800"
+            src="/logo.png"
+            alt="Bastian Clavijo Llanten"
+            class="h-full w-full object-cover object-center contrast-[1.04] grayscale-[0.7]"
+            style="object-position: 50% 50%"
+          />
 
-      <p>
-        A lo largo de mi carrera, he destacado por mi
-        <strong>
-          capacidad analítica, planificación y adaptabilidad a nuevas herramientas
-          y metodologías.
-        </strong>
-        Mi compromiso con el aprendizaje continuo me ha permitido crecer en
-        entornos de trabajo colaborativos, siempre enfocado en la mejora continua.
-      </p>
+          <div
+            class="absolute inset-0 bg-gradient-to-t from-[#0a0908]/80 via-transparent to-[#0a0908]/10"
+            aria-hidden="true"
+          ></div>
+          <div class="scanlines absolute inset-0 opacity-30" aria-hidden="true"></div>
+
+          <span
+            class="absolute top-2 left-2 size-4 border-t border-l border-white/40"
+            aria-hidden="true"
+          ></span>
+          <span
+            class="absolute top-2 right-2 size-4 border-t border-r border-white/40"
+            aria-hidden="true"
+          ></span>
+          <span
+            class="absolute bottom-2 left-2 size-4 border-b border-l border-white/40"
+            aria-hidden="true"
+          ></span>
+          <span
+            class="absolute right-2 bottom-2 size-4 border-r border-b border-white/40"
+            aria-hidden="true"
+          ></span>
+
+          <span
+            class="absolute bottom-3 left-3 font-mono text-[8px] tracking-[0.22em] text-white/70 uppercase"
+          >
+            Exp. fotográfico <span class="text-polymer">//</span> 0457
+          </span>
+        </div>
+
+        <figcaption
+          class="flex items-center justify-between gap-3 px-1.5 pt-2 font-mono text-[8px] tracking-[0.2em] text-muted uppercase"
+        >
+          <span class="text-polymer">Archivo // 3826</span>
+          <span>Nodo CL-SCL</span>
+        </figcaption>
+      </figure>
+
+      <div class="hazard-bar mt-2 h-1.5 opacity-70" aria-hidden="true"></div>
+    </aside>
+
+    <div>
+      <div class="border-l-2 border-polymer pl-5 md:pl-6">
+        <p class="tech-label flex items-center gap-2 text-polymer">
+          <span class="size-1.5 rotate-45 bg-polymer" aria-hidden="true"></span>
+          Perfil de operador
+        </p>
+
+        <div class="about-copy mt-5 space-y-4 text-[15px] leading-relaxed text-ink/75">
+          <p>
+            Me llamo Bastián Clavijo Llantén y soy
+            <strong>
+              Ingeniero en Informática y Técnico en Electromecánica.
+            </strong>
+            Mi experiencia abarca tanto el desarrollo de software como el
+            mantenimiento industrial, integrando habilidades en diversos
+            <strong>
+              <em>
+                lenguajes de programación, bases de datos, y tecnologías de software,
+              </em>
+            </strong>
+            así como en el mantenimiento preventivo y correctivo de equipos
+            electromecánicos.
+          </p>
+
+          <p>
+            A lo largo de mi carrera, he destacado por mi
+            <strong>
+              capacidad analítica, planificación y adaptabilidad a nuevas herramientas
+              y metodologías.
+            </strong>
+            Mi compromiso con el aprendizaje continuo me ha permitido crecer en
+            entornos de trabajo colaborativos, siempre enfocado en la mejora continua.
+          </p>
+        </div>
+      </div>
+
+      <dl
+        class="mt-8 grid grid-cols-1 gap-px border-y border-ink/15 bg-ink/10 sm:grid-cols-3"
+      >
+        <div class="bg-base/90 px-4 py-4">
+          <dt class="tech-label">Formación</dt>
+          <dd class="mt-1 font-mono text-[10px] tracking-[0.08em] text-ink uppercase">
+            Ingeniería en Informática
+          </dd>
+        </div>
+        <div class="bg-base/90 px-4 py-4">
+          <dt class="tech-label">Especialidad</dt>
+          <dd class="mt-1 font-mono text-[10px] tracking-[0.08em] text-ink uppercase">
+            Software + Industria
+          </dd>
+        </div>
+        <div class="bg-base/90 px-4 py-4">
+          <dt class="tech-label">Base</dt>
+          <dd class="mt-1 font-mono text-[10px] tracking-[0.08em] text-ink uppercase">
+            Chile · Remoto
+          </dd>
+        </div>
+      </dl>
     </div>
-
-    <img
-      width="200"
-      height="200"
-      src="/logo.png"
-      alt="Bastian Clavijo"
-      class="order-1 object-cover w-64 h-full p-1 md:order-2 lg:p-2 lg:w-64 aspect-square rounded-2xl bg-black/20 dark:bg-yellow-500/5 ring-1 ring-black/70 dark:ring-white/20"
-      style="object-position: 50% 50%"
-    />
   </article>
 </app-section-container>

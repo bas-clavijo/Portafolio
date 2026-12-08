@@ -1,13 +1,29 @@
-<app-section-container id="experiencia" section-class="mb-12">
+<app-section-container id="experiencia" section-class="py-12 md:py-16">
   <app-section-heading
     title="Experiencia Laboral"
     icon="briefcase"
+    index="02"
+    kicker="Registro de operaciones"
   ></app-section-heading>
 
-  <ol class="relative mt-16">
-    @for (experience of experiences; track experience.company) {
+  <div
+    class="mt-8 flex flex-wrap items-center justify-between gap-2 border-y border-ink/15 bg-panel/40 px-3 py-2 font-mono text-[8px] tracking-[0.2em] text-muted uppercase"
+  >
+    <span>{{ experiences.length }} registros <span class="text-polymer">//</span> Trayectoria</span>
+    <span class="flex items-center gap-2">
+      Estado
+      <span class="flex items-center gap-1 text-emerald-700 dark:text-emerald-400">
+        <span class="size-1 bg-emerald-500" aria-hidden="true"></span>
+        Verificado
+      </span>
+    </span>
+  </div>
+
+  <ol class="relative mt-10 border-l border-ink/15">
+    @for (experience of experiences; track experience.company; let i = $index) {
       <li>
         <app-experience-item
+          [index]="i + 1"
           [date]="experience.date"
           [title]="experience.title"
           [company]="experience.company"

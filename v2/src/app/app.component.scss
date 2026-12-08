@@ -1,1 +1,14 @@
-/* El layout del host (`app-root`) se define en `src/styles.scss`. */
+.loader-display {
+  font-family: "Russo One", "Arial Narrow", Impact, sans-serif;
+  font-weight: 400;
+  font-size: clamp(4rem, 12vw, 11rem);
+  line-height: 0.8;
+  letter-spacing: -0.02em;
+}
+
+.loader-grid {
+  background-image:
+    linear-gradient(rgb(224 168 58 / 0.055) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(224 168 58 / 0.055) 1px, transparent 1px);
+  background-size: 36px 36px;
+}

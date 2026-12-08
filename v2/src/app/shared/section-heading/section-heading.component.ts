@@ -16,4 +16,8 @@ import { IconName } from '@shared/icon/icon.component';
 export class SectionHeadingComponent {
   @Input({ required: true }) title = '';
   @Input({ required: true }) icon: IconName = 'briefcase';
+  /** Índice técnico mostrado antes de la regla superior. */
+  @Input() index = '';
+  /** Etiqueta de contexto mostrada al final de la regla superior. */
+  @Input() kicker = '';
 }

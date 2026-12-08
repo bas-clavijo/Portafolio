@@ -1,7 +1,21 @@
-<main class="px-4">
+<main class="relative px-4 sm:px-6 lg:px-8">
   <app-hero></app-hero>
 
-  <div class="space-y-24">
+  <div
+    class="mx-auto flex max-w-6xl items-center gap-3 border-y border-ink/10 py-3 font-mono text-[8px] tracking-[0.24em] text-muted uppercase select-none sm:gap-5"
+    aria-hidden="true"
+  >
+    <span class="hidden text-polymer sm:inline">Sector 01</span>
+    <span class="hazard-bar h-2 w-14 shrink-0 opacity-60"></span>
+    <span class="flex-1 text-center leading-relaxed">
+      Software <span class="text-polymer">//</span> Electromecánica
+      <span class="text-polymer">//</span> Bases de datos
+      <span class="text-polymer">//</span> Automatización
+    </span>
+    <span class="hidden shrink-0 sm:inline">Chile</span>
+  </div>
+
+  <div class="space-y-24 md:space-y-28">
     <app-experience></app-experience>
     <app-about></app-about>
   </div>

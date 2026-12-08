@@ -1,4 +1,5 @@
 import { TestBed } from '@angular/core/testing';
+import { provideRouter } from '@angular/router';
 import { LayoutModule } from '@layout/layout.module';
 import { FooterComponent } from './footer.component';
 
@@ -6,6 +7,7 @@ describe('FooterComponent', () => {
   beforeEach(async () => {
     await TestBed.configureTestingModule({
       imports: [LayoutModule],
+      providers: [provideRouter([])],
     }).compileComponents();
   });
 

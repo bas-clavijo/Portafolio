@@ -2,13 +2,45 @@
 @tailwind components;
 @tailwind utilities;
 
+/* ==========================================================================
+   SISTEMA VISUAL // PROTOCOLO 3826
+   Papel industrial, polímero rojo, latón y plasma.
+   ========================================================================== */
+
 :root {
-  color-scheme: light dark;
+  color-scheme: light;
+
+  --base-rgb: 232 223 208;
+  --panel-rgb: 242 235 222;
+  --raised-rgb: 216 204 185;
+  --ink-rgb: 26 20 14;
+  --muted-rgb: 98 85 68;
+  --polymer-rgb: 178 32 20;
+  --gold-rgb: 143 102 22;
+  --plasma-rgb: 13 104 97;
+
+  --font-display: "Russo One", "Arial Narrow", Impact, sans-serif;
+  --font-mono: "Share Tech Mono", ui-monospace, "Cascadia Mono", monospace;
+}
+
+html.dark {
+  color-scheme: dark;
+
+  --base-rgb: 10 9 8;
+  --panel-rgb: 18 16 13;
+  --raised-rgb: 30 26 21;
+  --ink-rgb: 241 233 217;
+  --muted-rgb: 166 153 133;
+  --polymer-rgb: 255 76 40;
+  --gold-rgb: 224 168 58;
+  --plasma-rgb: 111 227 214;
 }
 
 html {
   font-family: "Onest Variable", system-ui, sans-serif;
   scroll-behavior: smooth;
+  background-color: rgb(var(--base-rgb));
+  scrollbar-color: rgb(var(--polymer-rgb) / 0.55) rgb(var(--base-rgb));
 }
 
 body {
@@ -17,13 +49,53 @@ body {
   display: flex;
   flex-direction: column;
   overscroll-behavior: none;
-  background-color: #f9fafb;
-  color: rgba(17, 17, 17, 0.9);
+  background-color: rgb(var(--base-rgb));
+  color: rgb(var(--ink-rgb) / 0.92);
+  background-image:
+    radial-gradient(
+      ellipse 55% 42% at 84% -8%,
+      rgb(var(--polymer-rgb) / 0.13),
+      transparent 70%
+    ),
+    radial-gradient(
+      ellipse 42% 46% at 2% 48%,
+      rgb(var(--plasma-rgb) / 0.07),
+      transparent 70%
+    ),
+    linear-gradient(rgb(var(--ink-rgb) / 0.045) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(var(--ink-rgb) / 0.045) 1px, transparent 1px);
+  background-size:
+    100% 100%,
+    100% 100%,
+    44px 44px,
+    44px 44px;
 }
 
 html.dark body {
-  background-color: #030712;
-  color: rgba(255, 255, 255, 0.9);
+  background-image:
+    radial-gradient(
+      ellipse 55% 42% at 82% -8%,
+      rgb(var(--polymer-rgb) / 0.16),
+      transparent 70%
+    ),
+    radial-gradient(
+      ellipse 42% 46% at 2% 48%,
+      rgb(var(--plasma-rgb) / 0.07),
+      transparent 70%
+    ),
+    linear-gradient(rgb(var(--ink-rgb) / 0.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(var(--ink-rgb) / 0.035) 1px, transparent 1px);
+}
+
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  pointer-events: none;
+  opacity: 0.028;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  mix-blend-mode: overlay;
 }
 
 app-root {
@@ -34,8 +106,195 @@ app-root {
   min-height: 100vh;
 }
 
+::selection {
+  background-color: rgb(var(--polymer-rgb));
+  color: #fff;
+}
+
+:focus-visible {
+  outline: 2px solid rgb(var(--polymer-rgb));
+  outline-offset: 3px;
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: rgb(var(--base-rgb));
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgb(var(--polymer-rgb) / 0.55);
+  border: 2px solid rgb(var(--base-rgb));
+}
+
+@layer components {
+  /* Panel técnico con escuadras de polímero. */
+  .tech-panel {
+    position: relative;
+    border: 1px solid rgb(var(--ink-rgb) / 0.16);
+    background:
+      linear-gradient(
+        155deg,
+        rgb(var(--panel-rgb) / 0.96),
+        rgb(var(--panel-rgb) / 0.76)
+      ),
+      rgb(var(--panel-rgb) / 0.82);
+    box-shadow:
+      inset 0 1px 0 rgb(255 255 255 / 0.06),
+      0 34px 70px -52px rgb(0 0 0 / 0.95);
+    backdrop-filter: blur(10px);
+  }
+
+  .tech-panel::before,
+  .tech-panel::after {
+    content: "";
+    position: absolute;
+    width: 15px;
+    height: 15px;
+    pointer-events: none;
+    border-color: rgb(var(--polymer-rgb) / 0.8);
+    z-index: 2;
+  }
+
+  .tech-panel::before {
+    top: -1px;
+    left: -1px;
+    border-top: 2px solid;
+    border-left: 2px solid;
+  }
+
+  .tech-panel::after {
+    right: -1px;
+    bottom: -1px;
+    border-right: 2px solid;
+    border-bottom: 2px solid;
+  }
+
+  /* Etiqueta microtécnica. */
+  .tech-label {
+    font-family: var(--font-mono);
+    font-size: 0.625rem;
+    line-height: 1.4;
+    letter-spacing: 0.28em;
+    text-transform: uppercase;
+    color: rgb(var(--muted-rgb));
+  }
+
+  /* Franja de peligro / señalización industrial. */
+  .hazard-bar {
+    height: 6px;
+    background-color: rgb(var(--ink-rgb) / 0.08);
+    background-image: repeating-linear-gradient(
+      -45deg,
+      rgb(var(--gold-rgb) / 0.9) 0 6px,
+      transparent 6px 12px
+    );
+  }
+
+  /* Líneas de escaneo CRT. */
+  .scanlines {
+    pointer-events: none;
+    background-image: repeating-linear-gradient(
+      to bottom,
+      rgb(0 0 0 / 0.3) 0,
+      rgb(0 0 0 / 0.3) 1px,
+      transparent 1px,
+      transparent 3px
+    );
+  }
+
+  /* Retícula de blueprint. */
+  .tech-grid {
+    background-image:
+      linear-gradient(rgb(var(--ink-rgb) / 0.06) 1px, transparent 1px),
+      linear-gradient(90deg, rgb(var(--ink-rgb) / 0.06) 1px, transparent 1px);
+    background-size: 32px 32px;
+  }
+
+  /* Esquina cortada para piezas sólidas. */
+  .cut-corner {
+    clip-path: polygon(
+      0 0,
+      calc(100% - 10px) 0,
+      100% 10px,
+      100% 100%,
+      10px 100%,
+      0 calc(100% - 10px)
+    );
+  }
+
+  .cut-corner-sm {
+    clip-path: polygon(
+      0 0,
+      calc(100% - 6px) 0,
+      100% 6px,
+      100% 100%,
+      6px 100%,
+      0 calc(100% - 6px)
+    );
+  }
+
+  /* Haz de escaneo del retrato. */
+  .scan-beam {
+    animation: scan-beam 7s linear infinite;
+  }
+
+  .text-glow {
+    text-shadow: 0 0 28px rgb(var(--polymer-rgb) / 0.45);
+  }
+}
+
+@keyframes scan-beam {
+  0% {
+    transform: translateY(-140%);
+    opacity: 0;
+  }
+
+  12% {
+    opacity: 0.9;
+  }
+
+  88% {
+    opacity: 0.9;
+  }
+
+  100% {
+    transform: translateY(660%);
+    opacity: 0;
+  }
+}
+
+@keyframes signal-pulse {
+  0%,
+  100% {
+    opacity: 1;
+    box-shadow: 0 0 0 0 rgb(var(--plasma-rgb) / 0.5);
+  }
+
+  50% {
+    opacity: 0.55;
+    box-shadow: 0 0 0 4px rgb(var(--plasma-rgb) / 0);
+  }
+}
+
+@media (min-width: 768px) {
+  body {
+    background-attachment: fixed;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
   }
 }

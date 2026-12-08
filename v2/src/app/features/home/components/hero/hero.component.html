@@ -1,48 +1,254 @@
-<app-section-container section-class="py-16 md:py-36">
-  <div class="max-w-xl">
-    <div class="flex gap-4 mb-4">
-      <img
-        class="rounded-full shadow-lg size-20"
-        src="/logo.png"
-        alt="Bastian Clavijo"
-      />
+<app-section-container
+  section-class="relative pt-32 pb-16 md:pt-40 md:pb-24"
+>
+  <div
+    class="grid items-center gap-14 lg:grid-cols-[minmax(0,1fr)_390px] lg:gap-16"
+  >
+    <div class="relative">
+      <div class="flex flex-wrap items-center gap-3">
+        <span
+          class="inline-flex items-center gap-2 border border-ink/15 bg-panel/60 px-3 py-1.5 font-mono text-[9px] tracking-[0.22em] text-muted uppercase"
+        >
+          <span
+            class="inline-block size-1.5 bg-plasma shadow-[0_0_10px_rgb(var(--plasma-rgb))]"
+            aria-hidden="true"
+          ></span>
+          Sistema en línea <span class="text-polymer">//</span> 2026
+        </span>
 
-      <a
-        href="https://linkedin.com/in/bastian-clavijo-llanten-1a8123260"
-        target="_blank"
-        rel="noopener"
-        class="flex items-center transition md:justify-center md:hover:scale-105"
+        <a
+          href="https://linkedin.com/in/bastian-clavijo-llanten-1a8123260"
+          target="_blank"
+          rel="noopener"
+          class="transition hover:opacity-75"
+        >
+          <app-badge>Disponible para trabajar</app-badge>
+        </a>
+      </div>
+
+      <p class="tech-label mt-10 flex items-center gap-3">
+        <span class="h-px w-8 bg-polymer" aria-hidden="true"></span>
+        Portafolio operativo <span class="text-polymer">//</span> Ingeniería +
+        industria
+      </p>
+
+      <h1
+        class="mt-4 font-display text-[clamp(2.5rem,6vw,4.25rem)] leading-[0.94] tracking-[-0.01em] text-ink uppercase"
+      ><span
+          class="mb-3 block font-mono text-[11px] font-normal tracking-[0.34em] text-muted normal-case sm:text-xs"
+          >Hey soy,</span
+        ><span class="block"
+          >Bastian <span class="text-glow text-polymer sm:whitespace-nowrap">Clavijo Llanten</span></span
+        ></h1>
+
+      <div class="mt-6 flex items-start gap-3">
+        <span
+          class="mt-2 size-1.5 shrink-0 rotate-45 bg-gold"
+          aria-hidden="true"
+        ></span>
+        <p
+          class="font-mono text-[10px] leading-relaxed tracking-[0.22em] text-muted uppercase sm:text-[11px]"
+        >
+          Ingeniero en Informática
+          <span class="text-polymer">//</span>
+          Técnico en Electromecánica
+        </p>
+      </div>
+
+      <p class="mt-7 max-w-xl text-base leading-relaxed text-ink/75 sm:text-lg">
+        Ingeniero en Informática y Técnico en Electromecánica, especializado en
+        <strong class="font-semibold text-ink">desarrollo de software</strong> y
+        <strong class="font-semibold text-ink">mantenimiento industrial</strong>.
+        Apasionado por la creación de aplicaciones innovadoras y funcionales.
+      </p>
+
+      <nav class="mt-9 flex flex-wrap gap-3" aria-label="Canales de contacto">
+        <app-social-pill href="mailto:bas.clavijo@gmail.com">
+          <app-icon icon="mail" class="size-4"></app-icon>
+          Contáctame
+        </app-social-pill>
+
+        <app-social-pill
+          href="https://linkedin.com/in/bastian-clavijo-llanten-1a8123260"
+        >
+          <app-icon icon="linkedin" class="size-4"></app-icon>
+          LinkedIn
+        </app-social-pill>
+      </nav>
+
+      <dl
+        class="mt-12 grid max-w-xl grid-cols-1 gap-px border-y border-ink/15 bg-ink/10 sm:grid-cols-3"
       >
-        <app-badge>Disponible para trabajar</app-badge>
-      </a>
+        <div class="bg-base/90 px-4 py-4">
+          <dt class="tech-label">01 / Desarrollo</dt>
+          <dd class="mt-1 font-display text-xs tracking-[0.08em] text-ink uppercase">
+            Software
+          </dd>
+        </div>
+        <div class="bg-base/90 px-4 py-4">
+          <dt class="tech-label">02 / Industria</dt>
+          <dd class="mt-1 font-display text-xs tracking-[0.08em] text-ink uppercase">
+            Electromecánica
+          </dd>
+        </div>
+        <div class="bg-base/90 px-4 py-4">
+          <dt class="tech-label">03 / Base</dt>
+          <dd class="mt-1 font-display text-xs tracking-[0.08em] text-ink uppercase">
+            Chile · Remoto
+          </dd>
+        </div>
+      </dl>
     </div>
 
-    <h1
-      class="text-4xl font-bold tracking-tight text-gray-800 sm:text-5xl dark:text-white"
+    <!-- Ficha técnica del operador -->
+    <aside
+      class="relative mx-auto w-full max-w-[390px] lg:max-w-none"
+      aria-label="Ficha del operador"
     >
-      Hey soy,Bastian Clavijo Llanten
-    </h1>
+      <div
+        class="absolute -inset-2 hidden border border-ink/10 sm:block"
+        aria-hidden="true"
+      ></div>
 
-    <p
-      class="mt-6 text-xl text-gray-800 dark:[&>strong]:text-yellow-200 [&>strong]:text-yellow-500 [&>strong]:font-semibold dark:text-gray-300"
-    >
-      Ingeniero en Informática y Técnico en Electromecánica, especializado en
-      desarrollo de software y mantenimiento industrial. Apasionado por la
-      creación de aplicaciones innovadoras y funcionales.
-    </p>
-
-    <nav class="flex flex-wrap gap-4 mt-8">
-      <app-social-pill href="mailto:bas.clavijo@gmail.com">
-        <app-icon icon="mail" class="size-4"></app-icon>
-        Contáctame
-      </app-social-pill>
-
-      <app-social-pill
-        href="https://linkedin.com/in/bastian-clavijo-llanten-1a8123260"
+      <span
+        class="absolute top-10 -right-4 hidden font-mono text-[8px] tracking-[0.5em] text-muted uppercase [writing-mode:vertical-rl] lg:block"
+        aria-hidden="true"
       >
-        <app-icon icon="linkedin" class="size-4"></app-icon>
-        LinkedIn
-      </app-social-pill>
-    </nav>
+        Personnel file // 3826
+      </span>
+
+      <div class="tech-panel relative p-2">
+        <div
+          class="flex items-center justify-between border-b border-ink/15 px-2 pt-1 pb-2 font-mono text-[9px] tracking-[0.2em] uppercase"
+        >
+          <span class="text-polymer">ID // 3826-BC</span>
+          <span class="flex items-center gap-1.5 text-muted">
+            <span
+              class="inline-block size-1.5 bg-emerald-500 shadow-[0_0_8px_#10b981]"
+              aria-hidden="true"
+            ></span>
+            Activo
+          </span>
+        </div>
+
+        <div class="relative mt-2 aspect-[4/5] overflow-hidden bg-raised">
+          <img
+            src="/logo.png"
+            alt="Bastian Clavijo Llanten"
+            width="800"
+            height="800"
+            class="h-full w-full object-cover object-center contrast-[1.06] grayscale-[0.82] sepia-[0.08]"
+          />
+
+          <div
+            class="absolute inset-0 bg-gradient-to-t from-[#0a0908] via-[#0a0908]/15 to-transparent"
+            aria-hidden="true"
+          ></div>
+          <div
+            class="absolute inset-0 bg-[radial-gradient(circle_at_78%_8%,rgba(255,76,40,0.28),transparent_45%)] mix-blend-screen"
+            aria-hidden="true"
+          ></div>
+          <div class="scanlines absolute inset-0 opacity-40" aria-hidden="true"></div>
+          <div
+            class="scan-beam absolute inset-x-0 top-0 h-10 bg-gradient-to-b from-transparent via-polymer/30 to-transparent blur-[1px]"
+            aria-hidden="true"
+          ></div>
+
+          <span
+            class="absolute top-2 left-2 size-4 border-t border-l border-white/40"
+            aria-hidden="true"
+          ></span>
+          <span
+            class="absolute top-2 right-2 size-4 border-t border-r border-white/40"
+            aria-hidden="true"
+          ></span>
+          <span
+            class="absolute bottom-2 left-2 size-4 border-b border-l border-white/40"
+            aria-hidden="true"
+          ></span>
+          <span
+            class="absolute right-2 bottom-2 size-4 border-r border-b border-white/40"
+            aria-hidden="true"
+          ></span>
+
+          <span
+            class="absolute top-3 left-1/2 -translate-x-1/2 font-mono text-[10px] text-white/40"
+            aria-hidden="true"
+            >+</span
+          >
+          <span
+            class="absolute top-3 right-3 font-mono text-[8px] tracking-[0.18em] text-white/65"
+            >35°S 71°W</span
+          >
+
+          <div class="absolute inset-x-3 bottom-3">
+            <p
+              class="font-mono text-[8px] tracking-[0.28em] text-polymer uppercase"
+            >
+              Operador verificado
+            </p>
+            <p
+              class="mt-1 font-display text-xl leading-none text-white uppercase sm:text-2xl"
+            >
+              Bastian Clavijo
+            </p>
+            <p
+              class="mt-1.5 font-mono text-[8px] leading-relaxed tracking-[0.18em] text-white/55 uppercase"
+            >
+              Ing. Informática / Electromecánica
+            </p>
+          </div>
+        </div>
+
+        <dl
+          class="mt-2 grid grid-cols-2 divide-x divide-ink/10 border-t border-ink/10 font-mono text-[8px] uppercase"
+        >
+          <div class="px-2 py-2">
+            <dt class="tracking-[0.2em] text-muted">Rol</dt>
+            <dd class="mt-0.5 text-ink">Full Stack</dd>
+          </div>
+          <div class="px-2 py-2">
+            <dt class="tracking-[0.2em] text-muted">Sector</dt>
+            <dd class="mt-0.5 text-ink">Software / Industria</dd>
+          </div>
+          <div class="border-t border-ink/10 px-2 py-2">
+            <dt class="tracking-[0.2em] text-muted">Base</dt>
+            <dd class="mt-0.5 text-ink">Chile</dd>
+          </div>
+          <div class="border-t border-ink/10 px-2 py-2">
+            <dt class="tracking-[0.2em] text-muted">Estado</dt>
+            <dd class="mt-0.5 flex items-center gap-1 text-emerald-700 dark:text-emerald-400">
+              <span class="size-1 bg-emerald-500" aria-hidden="true"></span>
+              Disponible
+            </dd>
+          </div>
+        </dl>
+
+        <div
+          class="mt-2 flex items-center justify-between border-t border-ink/10 px-2 pt-2"
+        >
+          <div class="flex h-4 items-end gap-[2px]" aria-hidden="true">
+            <span class="h-2 w-0.5 bg-ink/30"></span>
+            <span class="h-4 w-0.5 bg-ink/50"></span>
+            <span class="h-1.5 w-0.5 bg-ink/25"></span>
+            <span class="h-3 w-0.5 bg-polymer/80"></span>
+            <span class="h-2.5 w-0.5 bg-ink/40"></span>
+            <span class="h-4 w-0.5 bg-ink/60"></span>
+            <span class="h-2 w-0.5 bg-ink/30"></span>
+            <span class="h-3.5 w-0.5 bg-ink/50"></span>
+            <span class="h-1.5 w-0.5 bg-ink/25"></span>
+            <span class="h-3 w-0.5 bg-polymer/80"></span>
+            <span class="h-2 w-0.5 bg-ink/35"></span>
+            <span class="h-4 w-0.5 bg-ink/55"></span>
+          </div>
+          <span
+            class="font-mono text-[8px] tracking-[0.2em] text-muted uppercase"
+            >Clearance // LVL 4</span
+          >
+        </div>
+      </div>
+
+      <div class="hazard-bar mt-2 h-1.5 opacity-70" aria-hidden="true"></div>
+    </aside>
   </div>
 </app-section-container>

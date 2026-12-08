@@ -1,21 +1,31 @@
-nav {
-  animation: nav-shadown 1s linear both;
-  animation-timeline: scroll();
-  animation-range: 0 100px;
+header {
+  animation: header-in 0.8s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
-@keyframes nav-shadown {
-  to {
-    border-radius: 9999px;
-    background-color: var(--nav-scroll-background, rgb(255 255 255 / 0.5));
-    box-shadow:
-      0 10px 15px -3px rgb(0 0 0 / 0.1),
-      0 4px 6px -4px rgb(0 0 0 / 0.1);
-    outline: 1px solid rgb(255 255 255 / 0.1);
-    backdrop-filter: blur(8px);
+nav::after {
+  content: "";
+  position: absolute;
+  inset-inline: 12%;
+  bottom: -1px;
+  height: 1px;
+  pointer-events: none;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgb(var(--polymer-rgb) / 0.65),
+    transparent
+  );
+  opacity: 0.55;
+}
+
+@keyframes header-in {
+  from {
+    opacity: 0;
+    transform: translateY(-14px);
   }
-}
 
-:host-context(.dark) nav {
-  --nav-scroll-background: rgb(31 41 55 / 0.9);
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }

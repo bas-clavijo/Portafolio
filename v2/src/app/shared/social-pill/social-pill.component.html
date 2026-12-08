@@ -3,7 +3,15 @@
   target="_blank"
   rel="noopener noreferrer"
   role="link"
-  class="inline-flex items-center justify-center gap-2 px-4 py-1 text-gray-800 transition bg-gray-100 border border-gray-300 rounded-full dark:bg-gray-800 dark:border-gray-600 dark:text-white focus-visible:ring-yellow-500/80 text-md hover:bg-gray-900 hover:border-gray-700 group max-w-fit hover:text-white focus:outline-none focus-visible:outline-none focus-visible:ring focus-visible:ring-white focus-visible:ring-offset-2 active:bg-black"
+  class="group relative inline-flex max-w-fit items-center justify-center gap-2 overflow-hidden border border-ink/25 bg-panel/50 px-5 py-2.5 text-ink transition duration-300 hover:border-polymer hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-polymer focus-visible:ring-offset-2 focus-visible:ring-offset-base active:translate-y-px"
 >
-  <ng-content></ng-content>
+  <span
+    class="absolute inset-0 -translate-x-full bg-polymer transition-transform duration-300 ease-out group-hover:translate-x-0"
+    aria-hidden="true"
+  ></span>
+  <span
+    class="relative z-10 inline-flex items-center justify-center gap-2 font-mono text-[10px] tracking-[0.2em] uppercase"
+  >
+    <ng-content></ng-content>
+  </span>
 </a>
