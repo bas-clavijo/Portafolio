@@ -31,14 +31,4 @@ export const EXPERIENCES: readonly Experience[] = [
       '- Resolución de problemas complejos mediante levantamiento, siguiendo flujos de escalamiento definidos.\n' +
       '- Gestión de relaciones interpersonales, para brindar un servicio de calidad y fomentar la fidelidad hacia la empresa.',
   },
-  {
-    date: 'Dic 2017 - Mar 2021',
-    title: 'Práctica Profesional',
-    company: 'Alstom Chile S.A',
-    description:
-      '- Mantención preventiva a los modelos XTRAPOLIS 100 y XTRAPOLIS modular, enfocándose en su correcto funcionamiento y seguridad.\n' +
-      '- Medición del desgaste de las pastillas de freno, pantógrafo, utilizando pie de metro, micrómetro.\n' +
-      '- Realización de pruebas de entrada y salida, verificando las puertas, ventanas, frenos de aire, GPS satelital, bocinas, luces de frente y rociadores de agua, vaciado y llenado del compresor.\n' +
-      '- Documentación de las pruebas y fallas encontradas.',
-  },
 ];
