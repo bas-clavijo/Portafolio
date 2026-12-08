@@ -148,9 +148,9 @@ selector de tema, preferencias persistidas ni destellos de carga.
 
 ## Sistema visual
 
-La interfaz sigue una dirección retro-futurista industrial: instalación
-subterránea, polímero rojo, latón y plasma. El loader de arranque mantiene la
-misma estética de terminal oscura.
+La interfaz sigue una dirección retro-futurista tipo terminal Matrix: negro
+verdoso, verde neón, menta y teal. El loader de arranque mantiene la misma
+estética de terminal oscura.
 
 ### Tipografías
 
@@ -172,13 +172,13 @@ Los colores viven como canales RGB en `src/styles.scss` y cambian con la clase
 | `base` | Fondo general |
 | `panel` / `raised` | Superficies y paneles |
 | `ink` / `muted` | Texto principal y secundario |
-| `polymer` | Acento rojo, estados activos y peligro |
-| `gold` | Señalización y datos técnicos |
-| `plasma` | Detalles fríos y estado del sistema |
+| `polymer` | Acento verde neón, estados activos y señalización |
+| `gold` | Acento menta para datos técnicos |
+| `plasma` | Detalles teal y estado del sistema |
 
 ### Clases compartidas
 
-- `tech-panel`: panel translúcido con escuadras de polímero.
+- `tech-panel`: panel translúcido con escuadras de verde neón.
 - `tech-label`: etiqueta monoespaciada en mayúsculas.
 - `hazard-bar`: franja diagonal de señalización.
 - `scanlines`, `scan-beam` y `tech-grid`: texturas CRT y blueprint.

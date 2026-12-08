@@ -4,20 +4,20 @@
 
 /* ==========================================================================
    SISTEMA VISUAL // PROTOCOLO 3826
-   Papel industrial, polímero rojo, latón y plasma.
+   Terminal Matrix: verde neón, menta y teal sobre negro.
    ========================================================================== */
 
 :root {
   color-scheme: light;
 
-  --base-rgb: 232 223 208;
-  --panel-rgb: 242 235 222;
-  --raised-rgb: 216 204 185;
-  --ink-rgb: 26 20 14;
-  --muted-rgb: 98 85 68;
-  --polymer-rgb: 178 32 20;
-  --gold-rgb: 143 102 22;
-  --plasma-rgb: 13 104 97;
+  --base-rgb: 226 238 226;
+  --panel-rgb: 238 246 236;
+  --raised-rgb: 205 224 204;
+  --ink-rgb: 13 27 17;
+  --muted-rgb: 78 104 84;
+  --polymer-rgb: 0 122 51;
+  --gold-rgb: 74 122 45;
+  --plasma-rgb: 0 115 92;
 
   --font-display: "Russo One", "Arial Narrow", Impact, sans-serif;
   --font-mono: "Share Tech Mono", ui-monospace, "Cascadia Mono", monospace;
@@ -26,14 +26,14 @@
 html.dark {
   color-scheme: dark;
 
-  --base-rgb: 10 9 8;
-  --panel-rgb: 18 16 13;
-  --raised-rgb: 30 26 21;
-  --ink-rgb: 241 233 217;
-  --muted-rgb: 166 153 133;
-  --polymer-rgb: 255 76 40;
-  --gold-rgb: 224 168 58;
-  --plasma-rgb: 111 227 214;
+  --base-rgb: 4 8 5;
+  --panel-rgb: 8 16 10;
+  --raised-rgb: 14 28 18;
+  --ink-rgb: 220 255 228;
+  --muted-rgb: 125 160 133;
+  --polymer-rgb: 0 255 102;
+  --gold-rgb: 154 255 168;
+  --plasma-rgb: 52 255 190;
 }
 
 html {
@@ -108,7 +108,7 @@ app-root {
 
 ::selection {
   background-color: rgb(var(--polymer-rgb));
-  color: #fff;
+  color: #031007;
 }
 
 :focus-visible {
@@ -130,7 +130,7 @@ app-root {
 }
 
 @layer components {
-  /* Panel técnico con escuadras de polímero. */
+  /* Panel técnico con escuadras de verde neón. */
   .tech-panel {
     position: relative;
     border: 1px solid rgb(var(--ink-rgb) / 0.16);

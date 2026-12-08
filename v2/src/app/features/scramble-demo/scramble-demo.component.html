@@ -16,38 +16,38 @@
     <!-- Hero de la demo                                                   -->
     <!-- ================================================================ -->
     <div
-      class="relative overflow-hidden border border-[#332b21] bg-[#0a0908] p-6 shadow-[0_50px_120px_-70px_#000] sm:p-10"
+      class="relative overflow-hidden border border-[#193a23] bg-[#040805] p-6 shadow-[0_50px_120px_-70px_#000] sm:p-10"
     >
       <!-- Retícula, resplandor y líneas de escaneo -->
       <div
-        class="pointer-events-none absolute inset-0 bg-[linear-gradient(rgba(224,168,58,0.055)_1px,transparent_1px),linear-gradient(90deg,rgba(224,168,58,0.055)_1px,transparent_1px)] bg-[length:32px_32px]"
+        class="pointer-events-none absolute inset-0 bg-[linear-gradient(rgba(154,255,168,0.055)_1px,transparent_1px),linear-gradient(90deg,rgba(154,255,168,0.055)_1px,transparent_1px)] bg-[length:32px_32px]"
         aria-hidden="true"
       ></div>
       <div
-        class="pointer-events-none absolute -top-32 -right-20 size-96 rounded-full bg-[#ff4c28]/10 blur-[100px]"
+        class="pointer-events-none absolute -top-32 -right-20 size-96 rounded-full bg-[#00ff66]/10 blur-[100px]"
         aria-hidden="true"
       ></div>
       <div class="scanlines pointer-events-none absolute inset-0 opacity-25" aria-hidden="true"></div>
 
-      <span class="absolute top-0 left-0 h-px w-24 bg-[#ff4c28]" aria-hidden="true"></span>
-      <span class="absolute top-0 right-0 h-px w-16 bg-[#e0a83a]/70" aria-hidden="true"></span>
-      <span class="absolute bottom-0 left-0 h-px w-16 bg-[#e0a83a]/70" aria-hidden="true"></span>
-      <span class="absolute right-0 bottom-0 h-px w-24 bg-[#ff4c28]" aria-hidden="true"></span>
-      <span class="absolute top-2 left-2 size-4 border-t border-l border-[#ff4c28]/60" aria-hidden="true"></span>
-      <span class="absolute right-2 bottom-2 size-4 border-r border-b border-[#e0a83a]/50" aria-hidden="true"></span>
+      <span class="absolute top-0 left-0 h-px w-24 bg-[#00ff66]" aria-hidden="true"></span>
+      <span class="absolute top-0 right-0 h-px w-16 bg-[#9affa8]/70" aria-hidden="true"></span>
+      <span class="absolute bottom-0 left-0 h-px w-16 bg-[#9affa8]/70" aria-hidden="true"></span>
+      <span class="absolute right-0 bottom-0 h-px w-24 bg-[#00ff66]" aria-hidden="true"></span>
+      <span class="absolute top-2 left-2 size-4 border-t border-l border-[#00ff66]/60" aria-hidden="true"></span>
+      <span class="absolute right-2 bottom-2 size-4 border-r border-b border-[#9affa8]/50" aria-hidden="true"></span>
 
       <div class="relative">
         <div
-          class="flex flex-wrap items-center gap-3 font-mono text-[9px] tracking-[0.28em] text-[#e0a83a] uppercase"
+          class="flex flex-wrap items-center gap-3 font-mono text-[9px] tracking-[0.28em] text-[#9affa8] uppercase"
         >
           <span class="inline-flex items-center gap-2">
             <span
-              class="inline-block size-1.5 animate-pulse bg-[#ff4c28] shadow-[0_0_10px_#ff4c28]"
+              class="inline-block size-1.5 animate-pulse bg-[#00ff66] shadow-[0_0_10px_#00ff66]"
             ></span>
             Protocolo de señal
           </span>
-          <span class="text-[#5b4f3d]">//</span>
-          <span class="text-[#a89a82]">Scramble text</span>
+          <span class="text-[#3c6b4c]">//</span>
+          <span class="text-[#8fbc9b]">Scramble text</span>
         </div>
 
         <h1
@@ -55,7 +55,7 @@
           appScrambleText
           text="MORLOC IS BACK"
           [speed]="1.8"
-          class="mt-5 font-display text-4xl leading-none tracking-[-0.01em] text-[#f1e9d9] uppercase drop-shadow-[0_0_24px_rgba(255,76,40,0.35)] sm:text-6xl"
+          class="mt-5 font-display text-4xl leading-none tracking-[-0.01em] text-[#dcffe4] uppercase drop-shadow-[0_0_24px_rgba(0,255,102,0.35)] sm:text-6xl"
         ></h1>
 
         <p
@@ -64,48 +64,48 @@
           [speed]="2.6"
           [delay]="0.15"
           characters="01<>[]{}#$%&*+-=/\|"
-          class="mt-5 max-w-2xl font-mono text-sm leading-relaxed text-[#a89a82] sm:text-base"
+          class="mt-5 max-w-2xl font-mono text-sm leading-relaxed text-[#8fbc9b] sm:text-base"
         ></p>
 
         <div class="mt-8 flex flex-wrap items-center gap-4">
           <button
             type="button"
-            class="cut-corner group relative inline-flex items-center gap-2 overflow-hidden bg-[#ff4c28] px-5 py-2.5 font-mono text-[11px] font-semibold tracking-[0.16em] text-[#0a0908] uppercase transition hover:bg-[#e0a83a] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#e0a83a]"
+            class="cut-corner group relative inline-flex items-center gap-2 overflow-hidden bg-[#00ff66] px-5 py-2.5 font-mono text-[11px] font-semibold tracking-[0.16em] text-[#040805] uppercase transition hover:bg-[#9affa8] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#9affa8]"
             (click)="replayAll()"
           >
             <span
-              class="size-1.5 rotate-45 bg-[#0a0908] transition group-hover:rotate-90"
+              class="size-1.5 rotate-45 bg-[#040805] transition group-hover:rotate-90"
               aria-hidden="true"
             ></span>
             Repetir animación
           </button>
 
-          <span class="font-mono text-[9px] tracking-[0.16em] text-[#8d7f6a] uppercase">
+          <span class="font-mono text-[9px] tracking-[0.16em] text-[#6f9a7b] uppercase">
             Reinicia todas las instancias de la página
           </span>
         </div>
 
         <dl
-          class="mt-9 grid max-w-2xl grid-cols-2 gap-px border border-[#2a241c] bg-[#2a241c] font-mono text-[8px] uppercase sm:grid-cols-4"
+          class="mt-9 grid max-w-2xl grid-cols-2 gap-px border border-[#13311d] bg-[#13311d] font-mono text-[8px] uppercase sm:grid-cols-4"
         >
-          <div class="bg-[#0c0b09] px-3 py-2.5">
-            <dt class="tracking-[0.2em] text-[#8d7f6a]">Frecuencia</dt>
-            <dd class="mt-1 text-[#f1e9d9]">1.8 s</dd>
+          <div class="bg-[#060d08] px-3 py-2.5">
+            <dt class="tracking-[0.2em] text-[#6f9a7b]">Frecuencia</dt>
+            <dd class="mt-1 text-[#dcffe4]">1.8 s</dd>
           </div>
-          <div class="bg-[#0c0b09] px-3 py-2.5">
-            <dt class="tracking-[0.2em] text-[#8d7f6a]">Alfabeto</dt>
-            <dd class="mt-1 text-[#e0a83a]">01 &lt;&gt; []</dd>
+          <div class="bg-[#060d08] px-3 py-2.5">
+            <dt class="tracking-[0.2em] text-[#6f9a7b]">Alfabeto</dt>
+            <dd class="mt-1 text-[#9affa8]">01 &lt;&gt; []</dd>
           </div>
-          <div class="bg-[#0c0b09] px-3 py-2.5">
-            <dt class="tracking-[0.2em] text-[#8d7f6a]">Estado</dt>
-            <dd class="mt-1 flex items-center gap-1.5 text-[#6fe3d6]">
-              <span class="size-1 bg-[#6fe3d6]" aria-hidden="true"></span>
+          <div class="bg-[#060d08] px-3 py-2.5">
+            <dt class="tracking-[0.2em] text-[#6f9a7b]">Estado</dt>
+            <dd class="mt-1 flex items-center gap-1.5 text-[#34ffbe]">
+              <span class="size-1 bg-[#34ffbe]" aria-hidden="true"></span>
               Estable
             </dd>
           </div>
-          <div class="bg-[#0c0b09] px-3 py-2.5">
-            <dt class="tracking-[0.2em] text-[#8d7f6a]">Nodo</dt>
-            <dd class="mt-1 text-[#f1e9d9]">CL-SCL</dd>
+          <div class="bg-[#060d08] px-3 py-2.5">
+            <dt class="tracking-[0.2em] text-[#6f9a7b]">Nodo</dt>
+            <dd class="mt-1 text-[#dcffe4]">CL-SCL</dd>
           </div>
         </dl>
       </div>
@@ -124,20 +124,20 @@
       @for (example of examples; track example.text; let i = $index) {
         <div
           [class]="
-            'group relative overflow-hidden border bg-[#0c0b09] p-5 ' +
+            'group relative overflow-hidden border bg-[#060d08] p-5 ' +
             example.border +
             ' ' +
             example.glow
           "
         >
           <div class="flex items-center justify-between gap-2">
-            <p class="font-mono text-[9px] tracking-[0.22em] text-[#8d7f6a] uppercase">
+            <p class="font-mono text-[9px] tracking-[0.22em] text-[#6f9a7b] uppercase">
               SEQ-0{{ i + 1 }}
             </p>
-            <span class="h-px flex-1 bg-[#2a241c]" aria-hidden="true"></span>
+            <span class="h-px flex-1 bg-[#13311d]" aria-hidden="true"></span>
           </div>
 
-          <p class="mt-2 font-mono text-[9px] tracking-[0.18em] text-[#a89a82] uppercase">
+          <p class="mt-2 font-mono text-[9px] tracking-[0.18em] text-[#8fbc9b] uppercase">
             {{ example.label }}
           </p>
 
@@ -173,7 +173,7 @@
           Uso del componente
         </h2>
         <pre
-          class="mt-4 max-w-full overflow-x-auto border border-[#2a241c] bg-[#0a0908] p-4 font-mono text-xs leading-relaxed text-[#d8ccb9]"
+          class="mt-4 max-w-full overflow-x-auto border border-[#13311d] bg-[#040805] p-4 font-mono text-xs leading-relaxed text-[#b7e6c2]"
         ><code>{{ componentUsage }}</code></pre>
       </div>
 
@@ -185,7 +185,7 @@
           Repetir con un botón
         </h2>
         <pre
-          class="mt-4 max-w-full overflow-x-auto border border-[#2a241c] bg-[#0a0908] p-4 font-mono text-xs leading-relaxed text-[#d8ccb9]"
+          class="mt-4 max-w-full overflow-x-auto border border-[#13311d] bg-[#040805] p-4 font-mono text-xs leading-relaxed text-[#b7e6c2]"
         ><code>{{ replayUsage }}</code></pre>
         <p class="mt-3 text-xs leading-relaxed text-muted">
           El componente también emite
