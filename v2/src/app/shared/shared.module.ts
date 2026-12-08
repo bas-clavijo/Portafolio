@@ -3,6 +3,7 @@ import { NgModule } from '@angular/core';
 import { BadgeComponent } from './badge/badge.component';
 import { IconComponent } from './icon/icon.component';
 import { LinkInlineComponent } from './link-inline/link-inline.component';
+import { MatrixRainComponent } from './matrix-rain/matrix-rain.component';
 import { ScrambleTextComponent } from './scramble-text/scramble-text.component';
 import { SectionContainerComponent } from './section-container/section-container.component';
 import { SectionHeadingComponent } from './section-heading/section-heading.component';
@@ -12,6 +13,7 @@ const SHARED_COMPONENTS = [
   BadgeComponent,
   IconComponent,
   LinkInlineComponent,
+  MatrixRainComponent,
   ScrambleTextComponent,
   SectionContainerComponent,
   SectionHeadingComponent,

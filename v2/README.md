@@ -184,6 +184,15 @@ Los colores viven como canales RGB en `src/styles.scss` y cambian con la clase
 - `scanlines`, `scan-beam` y `tech-grid`: texturas CRT y blueprint.
 - `cut-corner` / `cut-corner-sm`: esquinas recortadas para piezas sólidas.
 
+### Lluvia Matrix
+
+`app-matrix-rain` dibuja una lluvia de glifos katakana en un `<canvas>` fijo.
+La capa es decorativa (`aria-hidden`, `pointer-events: none`) y se coloca entre
+el contenido y el header. La lluvia de fondo es sutil; al mover el puntero los
+glifos cercanos se iluminan y el cursor deja una estela de caracteres que se
+desvanece. En pantallas táctiles solo se muestra la lluvia ambiental y con
+`prefers-reduced-motion` el canvas no se anima.
+
 ### Motion
 
 GSAP se usa para el loader y `ScrambleText`. Las animaciones decorativas CSS
