@@ -150,7 +150,8 @@ selector de tema, preferencias persistidas ni destellos de carga.
 
 La interfaz sigue una dirección retro-futurista tipo terminal Matrix: negro
 verdoso, verde neón, menta y teal. El loader de arranque mantiene la misma
-estética de terminal oscura.
+estética de terminal oscura e incluye una secuencia de arranque escalonada, un
+barrido CRT y una barra de progreso con brillo.
 
 ### Tipografías
 
