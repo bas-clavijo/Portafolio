@@ -142,7 +142,7 @@ El componente emite `scramble:start` y `scramble:end`, y desactiva la animación
 
 ## Tema
 
-`ThemeService` administra las preferencias `light`, `dark` y `system`, aplica la clase `dark` al documento y guarda la elección en `localStorage`. El `index.html` incluye un script mínimo para aplicar el tema antes de arrancar Angular y evitar destellos.
+`ThemeService` administra las preferencias `light`, `dark` y `system`, aplica la clase `dark` al documento y guarda la elección en `localStorage`. El tema inicial es `dark` cuando no existe una preferencia guardada. El `index.html` incluye un script mínimo para aplicar el tema antes de arrancar Angular y evitar destellos.
 
 ## Sistema visual
 

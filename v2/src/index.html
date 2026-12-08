@@ -18,15 +18,20 @@
     <script>
       (function () {
         try {
-          var stored = localStorage.getItem('theme') || 'system';
+          var stored = localStorage.getItem('theme');
+          var theme =
+            stored === 'light' || stored === 'dark' || stored === 'system'
+              ? stored
+              : 'dark';
           var prefersDark =
             typeof window.matchMedia === 'function' &&
             window.matchMedia('(prefers-color-scheme: dark)').matches;
-          var isDark = stored === 'dark' || (stored === 'system' && prefersDark);
+          var isDark = theme === 'dark' || (theme === 'system' && prefersDark);
 
           document.documentElement.classList.toggle('dark', isDark);
         } catch (error) {
-          /* Sin acceso a localStorage se usa el tema del sistema. */
+          /* Sin acceso a localStorage se usa el tema oscuro. */
+          document.documentElement.classList.add('dark');
         }
       })();
     </script>

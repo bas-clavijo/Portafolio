@@ -38,8 +38,8 @@ export class ThemeService {
       ? window.matchMedia('(prefers-color-scheme: dark)')
       : null;
 
-  /** Preferencia elegida por el usuario. */
-  readonly theme = signal<Theme>('system');
+  /** Preferencia elegida por el usuario (oscuro por defecto). */
+  readonly theme = signal<Theme>('dark');
 
   /** Resultado efectivo de aplicar la preferencia (incluye `system`). */
   readonly isDark = signal(false);
@@ -103,7 +103,7 @@ export class ThemeService {
       // El almacenamiento puede no estar disponible (modo privado, políticas).
     }
 
-    return 'system';
+    return 'dark';
   }
 
   private persistTheme(theme: Theme): void {

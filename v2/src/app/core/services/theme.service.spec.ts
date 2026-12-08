@@ -17,8 +17,10 @@ describe('ThemeService', () => {
     document.documentElement.classList.remove('dark');
   });
 
-  it('should start in system mode when there is no stored preference', () => {
-    expect(service.theme()).toBe('system');
+  it('should start in dark mode when there is no stored preference', () => {
+    expect(service.theme()).toBe('dark');
+    expect(service.isDark()).toBe(true);
+    expect(document.documentElement.classList.contains('dark')).toBe(true);
   });
 
   it('should apply and persist the dark theme', () => {
