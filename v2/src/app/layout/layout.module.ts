@@ -4,16 +4,11 @@ import { RouterModule } from '@angular/router';
 import { SharedModule } from '@shared/shared.module';
 import { FooterComponent } from './footer/footer.component';
 import { HeaderComponent } from './header/header.component';
-import { ThemeToggleComponent } from './theme-toggle/theme-toggle.component';
 
-const LAYOUT_COMPONENTS = [
-  HeaderComponent,
-  FooterComponent,
-  ThemeToggleComponent,
-];
+const LAYOUT_COMPONENTS = [HeaderComponent, FooterComponent];
 
 /**
- * Shell de la aplicación: navegación, pie de página y selector de tema.
+ * Shell de la aplicación: navegación y pie de página.
  * Se importa una sola vez desde `AppModule`.
  */
 @NgModule({

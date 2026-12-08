@@ -35,13 +35,11 @@ src/app/
 ├── app.component.*
 ├── core/
 │   └── services/
-│       ├── theme.service.*
 │       └── fragment-scroll.service.*
 ├── layout/
 │   ├── layout.module.ts
 │   ├── header/
-│   ├── footer/
-│   └── theme-toggle/
+│   └── footer/
 ├── shared/
 │   ├── shared.module.ts
 │   ├── icon/
@@ -73,10 +71,10 @@ src/app/
 ### Responsabilidades
 
 - `AppModule` arranca la aplicación e importa el shell.
-- `LayoutModule` agrupa header, footer y selector de tema; se importa una sola vez.
+- `LayoutModule` agrupa header y footer; se importa una sola vez.
 - `SharedModule` declara y exporta los componentes reutilizables, además de `CommonModule`.
 - `HomeModule` y `ScrambleDemoModule` son módulos lazy: cada ruta carga solo su código.
-- `core/services` contiene servicios singleton con `providedIn: 'root'` (`ThemeService` y `FragmentScrollService`); no necesita un `CoreModule`.
+- `core/services` contiene servicios singleton con `providedIn: 'root'` (`FragmentScrollService`); no necesita un `CoreModule`.
 - Cada sección del home es dueña de su `SectionContainer` y su `SectionHeading`, por lo que `HomeComponent` solo compone.
 
 ### Alias de importación
@@ -142,13 +140,15 @@ El componente emite `scramble:start` y `scramble:end`, y desactiva la animación
 
 ## Tema
 
-`ThemeService` administra las preferencias `light`, `dark` y `system`, aplica la clase `dark` al documento y guarda la elección en `localStorage`. El tema inicial es `dark` cuando no existe una preferencia guardada. El `index.html` incluye un script mínimo para aplicar el tema antes de arrancar Angular y evitar destellos.
+La interfaz usa únicamente el tema oscuro. El `index.html` declara `class="dark"`
+en el elemento raíz, por lo que la paleta se aplica desde el primer render sin
+selector de tema, preferencias persistidas ni destellos de carga.
 
 ## Sistema visual
 
-La interfaz sigue una dirección retro-futurista industrial: papel técnico y
-polímero rojo en el tema claro, instalación subterránea y plasma en el oscuro.
-El loader de arranque mantiene siempre la estética de terminal oscura.
+La interfaz sigue una dirección retro-futurista industrial: instalación
+subterránea, polímero rojo, latón y plasma. El loader de arranque mantiene la
+misma estética de terminal oscura.
 
 ### Tipografías
 
