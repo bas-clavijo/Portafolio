@@ -138,6 +138,8 @@ element.dispatchEvent(new CustomEvent('scramble:play'));
 
 El componente emite `scramble:start` y `scramble:end`, y desactiva la animación cuando el sistema tiene activado `prefers-reduced-motion`.
 
+Para titulares que deben permanecer en una sola línea, agrega `class="scramble-nowrap"`: evita que los glifos aleatorios partan el texto y oculten parte del contenido durante la animación.
+
 ## Tema
 
 La interfaz usa únicamente el tema oscuro. El `index.html` declara `class="dark"`

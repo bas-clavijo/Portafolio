@@ -31,6 +31,10 @@ export class AppComponent implements AfterViewInit, OnDestroy {
   readonly progress = signal(0);
   readonly ticks = Array.from({ length: 101 }, (_, i) => i);
 
+  /** El scramble termina junto con la barra, justo antes de la salida. */
+  private readonly progressDuration = 5;
+  protected readonly scrambleDuration = this.progressDuration + 0.25;
+
   private loaderAnimation: gsap.core.Timeline | null = null;
   private loaderWatchdog: ReturnType<typeof setTimeout> | null = null;
 
@@ -64,7 +68,7 @@ export class AppComponent implements AfterViewInit, OnDestroy {
     this.loaderAnimation
       .to(counter, {
         value: 100,
-        duration: 5,
+        duration: this.progressDuration,
         ease: 'power2.inOut',
         onUpdate: () => this.progress.set(Math.round(counter.value)),
       })
@@ -72,7 +76,7 @@ export class AppComponent implements AfterViewInit, OnDestroy {
         barEl,
         {
           scaleX: 1,
-          duration: 5,
+          duration: this.progressDuration,
           ease: 'power2.inOut',
         },
         '<', // Empieza exactamente al mismo tiempo que el contador

@@ -38,3 +38,16 @@
 :host([data-scramble-state='playing']) .scramble-text__output {
   overflow: hidden;
 }
+
+/*
+ * Variante de una sola línea para titulares cortos: evita que los glifos
+ * aleatorios partan el texto y oculten la segunda línea durante la animación.
+ */
+:host(.scramble-nowrap) .scramble-text__measure,
+:host(.scramble-nowrap) .scramble-text__output {
+  white-space: nowrap;
+}
+
+:host(.scramble-nowrap) .scramble-text__output {
+  overflow: visible;
+}
