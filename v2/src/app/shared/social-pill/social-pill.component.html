@@ -1,14 +1,9 @@
 <a
   [href]="href"
-  target="_blank"
-  rel="noopener noreferrer"
-  role="link"
-  class="group relative inline-flex max-w-fit items-center justify-center gap-2 overflow-hidden border border-ink/25 bg-panel/50 px-5 py-2.5 text-ink transition duration-300 hover:border-polymer hover:text-[#040805] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-polymer focus-visible:ring-offset-2 focus-visible:ring-offset-base active:translate-y-px"
+  [attr.target]="isExternal ? '_blank' : null"
+  [attr.rel]="isExternal ? 'noopener noreferrer' : null"
+  class="group relative inline-flex max-w-fit items-center justify-center gap-2 overflow-hidden border border-ink/25 bg-panel/50 px-5 py-2.5 text-ink transition duration-300 hover:border-polymer hover:bg-polymer hover:text-[#040805] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-polymer focus-visible:ring-offset-2 focus-visible:ring-offset-base active:translate-y-px"
 >
-  <span
-    class="absolute inset-0 -translate-x-full bg-polymer transition-transform duration-300 ease-out group-hover:translate-x-0"
-    aria-hidden="true"
-  ></span>
   <span
     class="relative z-10 inline-flex items-center justify-center gap-2 font-mono text-[10px] tracking-[0.2em] uppercase"
   >

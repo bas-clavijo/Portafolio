@@ -3,6 +3,7 @@ import {
   ChangeDetectionStrategy,
   Component,
   ElementRef,
+  HostListener,
   inject,
   OnDestroy,
   Renderer2,
@@ -97,6 +98,18 @@ export class AppComponent implements AfterViewInit, OnDestroy {
     this.clearLoaderWatchdog();
     this.loaderAnimation?.kill();
     this.renderer.removeStyle(this.document.body, 'overflow');
+  }
+
+  /** Permite saltar la intro con el botón o con Escape. */
+  @HostListener('window:keydown.escape')
+  protected onEscape(): void {
+    if (this.isLoading()) {
+      this.finishLoading();
+    }
+  }
+
+  protected skipLoading(): void {
+    this.finishLoading();
   }
 
   private finishLoading(): void {

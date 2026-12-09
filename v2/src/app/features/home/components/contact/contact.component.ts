@@ -24,6 +24,7 @@ interface ContactChannel {
 export class ContactComponent {
   protected readonly email = 'bas.clavijo@gmail.com';
   protected readonly copied = signal(false);
+  protected readonly localTime = signal(ContactComponent.formatTime());
 
   protected readonly channels: readonly ContactChannel[] = [
     {
@@ -39,15 +40,31 @@ export class ContactComponent {
   ];
 
   private static readonly clipboardTimeout = 1200;
+  private static readonly clockFormatter = new Intl.DateTimeFormat('es-CL', {
+    timeZone: 'America/Santiago',
+    hour: '2-digit',
+    minute: '2-digit',
+    second: '2-digit',
+    hourCycle: 'h23',
+  });
 
   private readonly document = inject(DOCUMENT);
   private readonly destroyRef = inject(DestroyRef);
   private resetTimer: ReturnType<typeof setTimeout> | null = null;
+  private clockTimer: ReturnType<typeof setInterval> | null = null;
 
   constructor() {
+    this.clockTimer = setInterval(() => {
+      this.localTime.set(ContactComponent.formatTime());
+    }, 1000);
+
     this.destroyRef.onDestroy(() => {
       if (this.resetTimer !== null) {
         clearTimeout(this.resetTimer);
+      }
+
+      if (this.clockTimer !== null) {
+        clearInterval(this.clockTimer);
       }
     });
   }
@@ -117,6 +134,10 @@ export class ContactComponent {
     }
 
     return copied;
+  }
+
+  private static formatTime(): string {
+    return ContactComponent.clockFormatter.format(new Date());
   }
 
   private showCopiedFeedback(): void {

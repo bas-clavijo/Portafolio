@@ -6,14 +6,35 @@
 .experience-list::before {
   content: "";
   position: absolute;
-  top: 0;
+  top: -9rem;
   left: -1px;
   width: 1px;
   height: 9rem;
   pointer-events: none;
   background: linear-gradient(
-    to bottom,
+    to top,
     rgb(var(--polymer-rgb) / 0.85),
     rgb(var(--polymer-rgb) / 0)
   );
+  animation: timeline-scan 7s linear infinite;
+}
+
+@keyframes timeline-scan {
+  0% {
+    top: -9rem;
+    opacity: 0;
+  }
+
+  10% {
+    opacity: 1;
+  }
+
+  90% {
+    opacity: 1;
+  }
+
+  100% {
+    top: calc(100% - 9rem);
+    opacity: 0;
+  }
 }

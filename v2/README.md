@@ -162,7 +162,10 @@ barrido CRT y una barra de progreso con brillo.
 - **Acerca de** combina una ficha de identificación, el panel de stack y un editor
   de código `perfil.ts` con la bio del autor.
 - **Contacto** es una ventana de terminal con el correo copiable, enlaces a
-  LinkedIn y GitHub, y un panel de estado `200 OK`.
+  LinkedIn y GitHub, un reloj local de Santiago y un panel de estado `200 OK`.
+
+El header incluye una barra de progreso de lectura y el loader puede omitirse
+con el botón visible o con `Escape`.
 
 ### Tipografías
 
@@ -206,8 +209,16 @@ es sutil; al mover el puntero los glifos cercanos se iluminan y el cursor deja
 una estela de caracteres que se desvanece. En pantallas táctiles solo se muestra
 la lluvia ambiental y con `prefers-reduced-motion` el canvas no se anima.
 
+### Accesibilidad
+
+La página incluye un enlace para saltar al contenido, foco visible, navegación
+con `aria-current` y nombres accesibles alineados con el texto visible. El
+reloj y el progreso no se anuncian de forma invasiva. La auditoría local de
+Lighthouse no reporta hallazgos en accesibilidad, buenas prácticas ni SEO.
+
 ### Motion
 
 GSAP se usa para el loader y `ScrambleText`. Las animaciones decorativas CSS
 respetan `prefers-reduced-motion`; en ese caso el loader termina de inmediato y
-se desactivan las transiciones.
+se desactivan las transiciones. El loader también se puede omitir manualmente
+con `Escape` o con el botón «Omitir carga».

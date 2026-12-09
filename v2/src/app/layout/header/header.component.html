@@ -1,11 +1,22 @@
 <header class="fixed inset-x-0 top-0 z-40 px-3 pt-3 sm:px-4">
+  <!-- Progreso de lectura -->
+  <div
+    class="pointer-events-none absolute inset-x-0 top-0 h-0.5 bg-ink/10"
+    aria-hidden="true"
+  >
+    <div
+      class="h-full origin-left bg-gradient-to-r from-polymer/30 via-polymer to-gold shadow-[0_0_14px_rgb(0_255_102_/_0.55)]"
+      [style.transform]="'scaleX(' + scrollProgress() / 100 + ')'"
+    ></div>
+  </div>
+
   <div
     class="mx-auto flex w-full max-w-6xl items-center justify-center gap-2 sm:justify-between"
   >
     <a
       routerLink="/"
       class="group hidden items-center gap-2.5 border border-ink/15 bg-panel/80 px-2.5 py-1.5 backdrop-blur-md transition hover:border-polymer/50 sm:flex"
-      aria-label="Ir al inicio"
+      title="Ir al inicio"
     >
       <span
         class="cut-corner-sm grid size-7 place-items-center bg-polymer font-display text-[9px] leading-none text-[#040805]"
@@ -32,13 +43,13 @@
             [class.text-polymer]="activeSection() === item.fragment"
             [routerLink]="'/'"
             [fragment]="item.fragment"
-            [attr.aria-label]="item.label"
             [attr.aria-current]="
               activeSection() === item.fragment ? 'location' : null
             "
           >
             <span
               class="mr-1 hidden text-[8px] tracking-normal opacity-45 sm:inline"
+              aria-hidden="true"
               >0{{ i + 1 }}</span
             >
             {{ item.title }}
@@ -53,10 +64,10 @@
           <a
             class="group relative block px-2.5 py-2 font-mono text-[10px] tracking-[0.14em] text-muted uppercase transition hover:text-ink sm:text-[11px]"
             [href]="item.href ?? ''"
-            [attr.aria-label]="item.label"
           >
             <span
               class="mr-1 hidden text-[8px] tracking-normal opacity-45 sm:inline"
+              aria-hidden="true"
               >0{{ i + 1 }}</span
             >
             {{ item.title }}

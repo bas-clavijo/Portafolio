@@ -1,5 +1,12 @@
 <app-matrix-rain [elevated]="isLoading()" />
 
+<a
+  href="#contenido"
+  class="fixed top-3 left-3 z-[120] -translate-y-24 border border-polymer bg-base px-4 py-3 font-mono text-[10px] tracking-[0.18em] text-polymer uppercase transition focus:translate-y-0"
+>
+  Saltar al contenido
+</a>
+
 <div
   class="pointer-events-none fixed inset-3 z-[5] hidden border border-ink/10 lg:block"
   aria-hidden="true"
@@ -17,10 +24,9 @@
   <div
     #loader
     class="loader-shell fixed inset-0 z-[100] flex flex-col justify-between overflow-hidden bg-[#040805] p-4 font-mono text-[#8fbc9b] select-none sm:p-7 md:p-10"
-    role="status"
-    aria-live="polite"
-    aria-label="Cargando portafolio"
+    aria-busy="true"
   >
+    <p class="sr-only" role="status">Cargando portafolio</p>
     <!-- Retícula y resplandores de fondo -->
     <div class="pointer-events-none absolute inset-0 opacity-70" aria-hidden="true">
       <div class="loader-grid absolute inset-0"></div>
@@ -238,17 +244,33 @@
 
     <!-- Pie: protocolo y porcentaje -->
     <footer class="relative z-10 flex items-end justify-between gap-4 pr-1 pb-4 sm:pb-5">
-      <div class="hidden max-w-xs text-[8px] leading-relaxed tracking-[0.18em] text-[#6f9a7b] uppercase sm:block">
-        <p class="flex items-center gap-2">
-          <span class="text-[#00ff66]">//</span> PROTOCOLO DE ACCESO
-        </p>
-        <p class="mt-1">
-          AUTENTICANDO OPERADOR
-          <span class="loader-caret text-[#00ff66]" aria-hidden="true">_</span>
-        </p>
-        <div class="mt-2.5 flex items-center gap-3">
-          <div class="hazard-bar h-1 w-32 opacity-60"></div>
-          <span class="text-[7px] tracking-[0.2em] text-[#3c6b4c]">SEC-01</span>
+      <div class="flex min-w-0 flex-col gap-2.5">
+        <button
+          type="button"
+          class="group inline-flex w-fit items-center gap-2 border border-[#234a30] bg-[#07120a]/80 px-2.5 py-2 text-[8px] tracking-[0.18em] text-[#8fbc9b] uppercase transition hover:border-[#00ff66]/60 hover:bg-[#00ff66]/10 hover:text-[#dcffe4] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00ff66] focus-visible:ring-offset-2 focus-visible:ring-offset-[#040805]"
+          (click)="skipLoading()"
+          aria-keyshortcuts="Escape"
+        >
+          Omitir carga
+          <kbd
+            class="border border-[#2e5a3c] px-1 py-0.5 font-mono text-[7px] text-[#6f9a7b] group-hover:border-[#00ff66]/40 group-hover:text-[#9affa8]"
+          >
+            ESC
+          </kbd>
+        </button>
+
+        <div class="hidden max-w-xs text-[8px] leading-relaxed tracking-[0.18em] text-[#6f9a7b] uppercase sm:block">
+          <p class="flex items-center gap-2">
+            <span class="text-[#00ff66]">//</span> PROTOCOLO DE ACCESO
+          </p>
+          <p class="mt-1">
+            AUTENTICANDO OPERADOR
+            <span class="loader-caret text-[#00ff66]" aria-hidden="true">_</span>
+          </p>
+          <div class="mt-2.5 flex items-center gap-3">
+            <div class="hazard-bar h-1 w-32 opacity-60"></div>
+            <span class="text-[7px] tracking-[0.2em] text-[#3c6b4c]">SEC-01</span>
+          </div>
         </div>
       </div>
 

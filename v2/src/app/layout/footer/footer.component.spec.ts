@@ -20,7 +20,7 @@ describe('FooterComponent', () => {
 
     expect(element.textContent).toContain(currentYear);
     expect(element.querySelector('a')?.textContent).toContain(
-      'Bastian clavijo Llanten',
+      'Bastian Clavijo Llanten',
     );
   });
 });

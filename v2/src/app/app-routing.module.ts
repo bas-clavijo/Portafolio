@@ -4,13 +4,13 @@ import { RouterModule, Routes } from '@angular/router';
 const routes: Routes = [
   {
     path: '',
-    title: 'Portafolio Web Bastián Clavijo Llanten',
+    title: 'Bastián Clavijo Llanten — Desarrollador Full Stack',
     loadChildren: () =>
       import('@features/home/home.module').then((module) => module.HomeModule),
   },
   {
     path: 'scramble-demo',
-    title: 'Scramble Text · Demo',
+    title: 'Demo Scramble Text · Bastián Clavijo Llanten',
     loadChildren: () =>
       import('@features/scramble-demo/scramble-demo.module').then(
         (module) => module.ScrambleDemoModule,

@@ -4,6 +4,7 @@ import {
   ChangeDetectionStrategy,
   Component,
   DestroyRef,
+  HostListener,
   inject,
   signal,
 } from '@angular/core';
@@ -13,7 +14,6 @@ import { filter } from 'rxjs';
 
 interface NavItem {
   readonly title: string;
-  readonly label: string;
   readonly fragment?: string;
   readonly href?: string;
 }
@@ -27,12 +27,13 @@ interface NavItem {
 })
 export class HeaderComponent implements AfterViewInit {
   protected readonly navItems: readonly NavItem[] = [
-    { title: 'Experiencia', label: 'experiencia', fragment: 'experiencia' },
-    { title: 'Acerca de', label: 'acercade', fragment: 'acercade' },
-    { title: 'Contacto', label: 'contacto', fragment: 'contacto' },
+    { title: 'Experiencia', fragment: 'experiencia' },
+    { title: 'Acerca de', fragment: 'acercade' },
+    { title: 'Contacto', fragment: 'contacto' },
   ];
 
   protected readonly activeSection = signal<string | null>(null);
+  protected readonly scrollProgress = signal(0);
 
   private readonly document = inject(DOCUMENT);
   private readonly router = inject(Router);
@@ -40,6 +41,7 @@ export class HeaderComponent implements AfterViewInit {
   private observer: IntersectionObserver | null = null;
   private observeFrame: number | null = null;
   private observeAttempts = 0;
+  private scrollFrame: number | null = null;
 
   constructor() {
     this.router.events
@@ -54,11 +56,23 @@ export class HeaderComponent implements AfterViewInit {
     this.destroyRef.onDestroy(() => {
       this.observer?.disconnect();
       this.cancelFrame();
+      this.cancelScrollFrame();
     });
   }
 
   ngAfterViewInit(): void {
     this.scheduleSectionObservation();
+    this.updateScrollProgress();
+  }
+
+  @HostListener('window:scroll')
+  protected onWindowScroll(): void {
+    this.scheduleScrollProgress();
+  }
+
+  @HostListener('window:resize')
+  protected onWindowResize(): void {
+    this.updateScrollProgress();
   }
 
   private scheduleSectionObservation(): void {
@@ -121,6 +135,49 @@ export class HeaderComponent implements AfterViewInit {
     );
 
     sections.forEach((section) => this.observer?.observe(section));
+  }
+
+  private scheduleScrollProgress(): void {
+    if (this.scrollFrame !== null) {
+      return;
+    }
+
+    if (typeof requestAnimationFrame !== 'function') {
+      this.updateScrollProgress();
+      return;
+    }
+
+    this.scrollFrame = requestAnimationFrame(() => {
+      this.scrollFrame = null;
+      this.updateScrollProgress();
+    });
+  }
+
+  private updateScrollProgress(): void {
+    const view = this.document.defaultView;
+
+    if (!view) {
+      return;
+    }
+
+    const maxScroll =
+      this.document.documentElement.scrollHeight - view.innerHeight;
+    const rawProgress = maxScroll <= 0 ? 0 : (view.scrollY / maxScroll) * 100;
+    const progress = Math.min(100, Math.max(0, rawProgress));
+
+    this.scrollProgress.set(Math.round(progress * 10) / 10);
+  }
+
+  private cancelScrollFrame(): void {
+    if (this.scrollFrame === null) {
+      return;
+    }
+
+    if (typeof cancelAnimationFrame === 'function') {
+      cancelAnimationFrame(this.scrollFrame);
+    }
+
+    this.scrollFrame = null;
   }
 
   private cancelFrame(): void {
