@@ -20,5 +20,6 @@ describe('HomeComponent', () => {
     );
     expect(element.querySelector('#experiencia')).not.toBeNull();
     expect(element.querySelector('#acercade')).not.toBeNull();
+    expect(element.querySelector('#contacto')).not.toBeNull();
   });
 });

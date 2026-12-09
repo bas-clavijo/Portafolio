@@ -1,4 +1,4 @@
-<app-section-container id="experiencia" section-class="py-12 md:py-16">
+<app-section-container id="experiencia" section-class="py-10 md:py-14">
   <app-section-heading
     title="Experiencia Laboral"
     icon="briefcase"
@@ -7,19 +7,38 @@
   ></app-section-heading>
 
   <div
-    class="mt-8 flex flex-wrap items-center justify-between gap-2 border-y border-ink/15 bg-panel/40 px-3 py-2 font-mono text-[8px] tracking-[0.2em] text-muted uppercase"
+    class="mt-8 overflow-hidden border border-ink/15 bg-panel/40 font-mono text-[9px] text-muted"
   >
-    <span>{{ experiences.length }} registros <span class="text-polymer">//</span> Trayectoria</span>
-    <span class="flex items-center gap-2">
-      Estado
-      <span class="flex items-center gap-1 text-emerald-700 dark:text-emerald-400">
-        <span class="size-1 bg-emerald-500" aria-hidden="true"></span>
-        Verificado
+    <div
+      class="flex flex-wrap items-center justify-between gap-2 border-b border-ink/10 px-3 py-2"
+    >
+      <span class="flex min-w-0 items-center gap-2">
+        <span class="text-polymer">$</span>
+        <span class="truncate text-ink/70">grep -r "experiencia" ./registros</span>
       </span>
-    </span>
+      <span class="flex shrink-0 items-center gap-2 text-[8px] tracking-[0.18em] uppercase">
+        <span
+          class="size-1.5 bg-emerald-500 shadow-[0_0_8px_#10b981]"
+          aria-hidden="true"
+        ></span>
+        {{ experiences.length }} coincidencias
+      </span>
+    </div>
+    <div
+      class="flex flex-wrap items-center justify-between gap-2 px-3 py-2 text-[8px] tracking-[0.2em] uppercase"
+    >
+      <span>{{ experiences.length }} registros <span class="text-polymer">//</span> Trayectoria</span>
+      <span class="flex items-center gap-2">
+        Estado
+        <span class="flex items-center gap-1 text-emerald-700 dark:text-emerald-400">
+          <span class="size-1 bg-emerald-500" aria-hidden="true"></span>
+          Verificado
+        </span>
+      </span>
+    </div>
   </div>
 
-  <ol class="relative mt-10 border-l border-ink/15">
+  <ol class="experience-list relative mt-10">
     @for (experience of experiences; track experience.company; let i = $index) {
       <li>
         <app-experience-item
@@ -28,6 +47,7 @@
           [title]="experience.title"
           [company]="experience.company"
           [description]="experience.description"
+          [stack]="experience.stack"
           [link]="experience.link"
         ></app-experience-item>
       </li>

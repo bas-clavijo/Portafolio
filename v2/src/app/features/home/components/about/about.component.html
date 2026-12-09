@@ -1,4 +1,4 @@
-<app-section-container id="acercade" section-class="py-12 md:py-16">
+<app-section-container id="acercade" section-class="py-10 md:py-14">
   <app-section-heading
     title="Acerca de"
     icon="user-check"
@@ -6,10 +6,23 @@
     kicker="Archivo de personal"
   ></app-section-heading>
 
-  <article class="grid items-start gap-10 md:grid-cols-[280px_minmax(0,1fr)] md:gap-12">
-    <aside class="relative mx-auto w-full max-w-[320px] md:max-w-none">
+  <article class="grid items-start gap-10 md:grid-cols-[300px_minmax(0,1fr)] md:gap-12">
+    <aside class="relative mx-auto w-full max-w-[340px] md:sticky md:top-28 md:max-w-none">
       <figure class="tech-panel p-2">
-        <div class="relative aspect-square overflow-hidden bg-raised">
+        <div
+          class="flex items-center justify-between gap-3 border-b border-ink/15 px-1.5 pb-2 font-mono text-[8px] tracking-[0.18em] uppercase"
+        >
+          <span class="text-polymer">ID // 3826-BC</span>
+          <span class="flex items-center gap-1.5 text-muted">
+            <span
+              class="size-1.5 bg-emerald-500 shadow-[0_0_8px_#10b981]"
+              aria-hidden="true"
+            ></span>
+            Activo
+          </span>
+        </div>
+
+        <div class="relative mt-2 aspect-square overflow-hidden bg-raised">
           <img
             width="800"
             height="800"
@@ -43,6 +56,16 @@
           ></span>
 
           <span
+            class="absolute top-3 left-1/2 -translate-x-1/2 font-mono text-[10px] text-white/40"
+            aria-hidden="true"
+            >+</span
+          >
+          <span
+            class="absolute top-3 right-3 font-mono text-[8px] tracking-[0.18em] text-white/65"
+            >35°S 71°W</span
+          >
+
+          <span
             class="absolute bottom-3 left-3 font-mono text-[8px] tracking-[0.22em] text-white/70 uppercase"
           >
             Exp. fotográfico <span class="text-polymer">//</span> 0457
@@ -58,13 +81,43 @@
       </figure>
 
       <div class="hazard-bar mt-2 h-1.5 opacity-70" aria-hidden="true"></div>
+
+      <!-- Stack del operador -->
+      <div class="mt-2 border border-ink/15 bg-panel/50 p-3">
+        <div
+          class="flex items-center justify-between gap-3 font-mono text-[8px] tracking-[0.18em] uppercase"
+        >
+          <span class="tech-label flex items-center gap-2">
+            <span class="text-polymer">&gt;_</span> Stack
+          </span>
+          <span class="text-muted/70">{{ stack.length }} módulos</span>
+        </div>
+
+        <ul class="mt-2 flex flex-wrap gap-1.5">
+          @for (tech of stack; track tech) {
+            <li
+              class="border border-polymer/20 bg-polymer/5 px-2 py-1 font-mono text-[8px] tracking-[0.12em] text-polymer uppercase"
+            >
+              {{ tech }}
+            </li>
+          }
+        </ul>
+
+        <p
+          class="mt-2.5 flex items-center gap-2 border-t border-ink/10 pt-2 font-mono text-[8px] tracking-[0.16em] text-muted/70 uppercase"
+        >
+          <span class="text-polymer">$</span>
+          disponible para nuevos proyectos
+          <span class="about-caret text-polymer" aria-hidden="true">_</span>
+        </p>
+      </div>
     </aside>
 
     <div>
       <div class="border-l-2 border-polymer pl-5 md:pl-6">
         <p class="tech-label flex items-center gap-2 text-polymer">
-          <span class="size-1.5 rotate-45 bg-polymer" aria-hidden="true"></span>
-          Perfil de operador
+          <span class="text-polymer">&gt;_</span>
+          whoami <span class="text-muted">// perfil de operador</span>
         </p>
 
         <div class="about-copy mt-5 space-y-4 text-[15px] leading-relaxed text-ink/75">
@@ -94,23 +147,59 @@
         </div>
       </div>
 
-      <dl
-        class="mt-8 grid grid-cols-1 gap-px border-y border-ink/15 bg-ink/10 sm:grid-cols-3"
-      >
+      <!-- Editor de código con el perfil -->
+      <div class="code-window tech-panel mt-8 overflow-hidden">
+        <div
+          class="flex items-center justify-between gap-3 border-b border-ink/10 bg-base/50 px-4 py-2 font-mono text-[8px] tracking-[0.18em] text-muted uppercase"
+        >
+          <span class="flex items-center gap-2">
+            <span class="flex gap-1" aria-hidden="true">
+              <span class="size-1.5 rounded-full bg-polymer/70"></span>
+              <span class="size-1.5 rounded-full bg-gold/50"></span>
+              <span class="size-1.5 rounded-full bg-ink/25"></span>
+            </span>
+            <span class="text-ink/60">perfil.ts</span>
+          </span>
+          <span>TypeScript</span>
+        </div>
+
+        <p class="px-4 pt-3 font-mono text-[9px] text-muted">
+          <span class="text-polymer">$</span> cat perfil.ts
+        </p>
+
+        <pre
+          class="overflow-x-auto p-4 pt-1 font-mono text-[10px] leading-6"
+          aria-label="Fragmento de código con el perfil de Bastián"
+        ><code><span class="code-kw">const</span> <span class="code-var">bastian</span> <span class="code-punc">=</span> <span class="code-punc">&#123;</span>
+  <span class="code-prop">rol</span><span class="code-punc">:</span> <span class="code-str">'Full Stack Developer'</span><span class="code-punc">,</span>
+  <span class="code-prop">base</span><span class="code-punc">:</span> <span class="code-str">'Chile · Remoto'</span><span class="code-punc">,</span>
+  <span class="code-prop">stack</span><span class="code-punc">:</span> <span class="code-punc">[</span><span class="code-str">'Angular'</span><span class="code-punc">,</span> <span class="code-str">'TypeScript'</span><span class="code-punc">,</span> <span class="code-str">'PHP'</span><span class="code-punc">,</span> <span class="code-str">'SQL'</span><span class="code-punc">]</span><span class="code-punc">,</span>
+  <span class="code-prop">enfoque</span><span class="code-punc">:</span> <span class="code-punc">[</span><span class="code-str">'Web'</span><span class="code-punc">,</span> <span class="code-str">'Bases de datos'</span><span class="code-punc">]</span><span class="code-punc">,</span>
+  <span class="code-prop">disponible</span><span class="code-punc">:</span> <span class="code-bool">true</span><span class="code-punc">,</span>
+<span class="code-punc">&#125;;</span><span class="about-caret text-polymer" aria-hidden="true">_</span></code></pre>
+      </div>
+
+      <dl class="mt-4 grid grid-cols-1 gap-px border-y border-ink/15 bg-ink/10 sm:grid-cols-3">
         <div class="bg-base/90 px-4 py-4">
-          <dt class="tech-label">Formación</dt>
+          <dt class="tech-label flex items-center gap-1.5">
+            <span class="text-polymer" aria-hidden="true">&gt;</span> Formación
+          </dt>
           <dd class="mt-1 font-mono text-[10px] tracking-[0.08em] text-ink uppercase">
             Ingeniería en Informática
           </dd>
         </div>
         <div class="bg-base/90 px-4 py-4">
-          <dt class="tech-label">Especialidad</dt>
+          <dt class="tech-label flex items-center gap-1.5">
+            <span class="text-polymer" aria-hidden="true">&gt;</span> Especialidad
+          </dt>
           <dd class="mt-1 font-mono text-[10px] tracking-[0.08em] text-ink uppercase">
             Desarrollo de Software
           </dd>
         </div>
         <div class="bg-base/90 px-4 py-4">
-          <dt class="tech-label">Base</dt>
+          <dt class="tech-label flex items-center gap-1.5">
+            <span class="text-polymer" aria-hidden="true">&gt;</span> Base
+          </dt>
           <dd class="mt-1 font-mono text-[10px] tracking-[0.08em] text-ink uppercase">
             Chile · Remoto
           </dd>

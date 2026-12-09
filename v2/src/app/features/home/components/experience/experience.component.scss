@@ -1,1 +1,19 @@
-/* Experience sin estilos locales: usa utilidades de Tailwind. */
+.experience-list {
+  border-left: 1px solid rgb(var(--ink-rgb) / 0.15);
+}
+
+/* Pulso de datos que recorre la línea de tiempo. */
+.experience-list::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -1px;
+  width: 1px;
+  height: 9rem;
+  pointer-events: none;
+  background: linear-gradient(
+    to bottom,
+    rgb(var(--polymer-rgb) / 0.85),
+    rgb(var(--polymer-rgb) / 0)
+  );
+}

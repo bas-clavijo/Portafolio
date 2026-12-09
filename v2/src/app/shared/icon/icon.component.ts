@@ -6,6 +6,11 @@ export type IconName =
   | 'user-check'
   | 'mail'
   | 'linkedin'
+  | 'github'
+  | 'terminal'
+  | 'copy'
+  | 'check'
+  | 'arrow-up-right'
   | 'chevron-right'
   | 'sun'
   | 'moon'
@@ -40,6 +45,16 @@ const ICON_PATHS: Record<IconName, readonly string[]> = {
     'M12 16l0 -5',
     'M16 16v-3a2 2 0 0 0 -4 0',
   ],
+  github: [
+    'M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22',
+  ],
+  terminal: ['M4 17l6-6l-6-6', 'M12 19h8'],
+  copy: [
+    'M8 8m0 2a2 2 0 0 1 2 -2h8a2 2 0 0 1 2 2v8a2 2 0 0 1 -2 2h-8a2 2 0 0 1 -2 -2z',
+    'M16 8v-2a2 2 0 0 0 -2 -2h-8a2 2 0 0 0 -2 2v8a2 2 0 0 0 2 2h2',
+  ],
+  check: ['M5 12l5 5l9 -9'],
+  'arrow-up-right': ['M7 17l10 -10', 'M9 7h8v8'],
   'chevron-right': ['M9 6l6 6l-6 6'],
   sun: [
     'M12 12m-4 0a4 4 0 1 0 8 0a4 4 0 1 0 -8 0',

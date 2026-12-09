@@ -7,3 +7,55 @@
   font-style: normal;
   color: rgb(var(--polymer-rgb));
 }
+
+/* Ventana de editor con el perfil del operador. */
+.code-window {
+  background:
+    linear-gradient(160deg, rgb(4 8 5 / 0.97), rgb(6 16 9 / 0.94)),
+    rgb(var(--panel-rgb));
+}
+
+.code-window code {
+  display: block;
+  color: rgb(var(--ink-rgb) / 0.82);
+}
+
+.code-kw,
+.code-bool {
+  color: rgb(var(--gold-rgb));
+}
+
+.code-var {
+  color: rgb(var(--ink-rgb));
+}
+
+.code-prop {
+  color: rgb(99 199 125);
+}
+
+.code-str {
+  color: rgb(var(--polymer-rgb));
+}
+
+.code-punc {
+  color: rgb(var(--muted-rgb) / 0.7);
+}
+
+/* Cursor de terminal para la ficha y el código. */
+.about-caret {
+  display: inline-block;
+  margin-left: 0.15em;
+  animation: about-caret 1.1s steps(1) infinite;
+}
+
+@keyframes about-caret {
+  0%,
+  55% {
+    opacity: 1;
+  }
+
+  55.01%,
+  100% {
+    opacity: 0;
+  }
+}

@@ -7,4 +7,16 @@ import { ChangeDetectionStrategy, Component } from '@angular/core';
   styleUrl: './about.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class AboutComponent {}
+export class AboutComponent {
+  /** Herramientas presentes en la trayectoria del portafolio. */
+  protected readonly stack: readonly string[] = [
+    'Angular',
+    'TypeScript',
+    'JavaScript',
+    'PHP',
+    'MongoDB',
+    'PostgreSQL',
+    'MySQL',
+    'Git',
+  ];
+}

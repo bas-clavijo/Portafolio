@@ -1,0 +1,166 @@
+<app-section-container id="contacto" section-class="py-10 md:py-16">
+  <app-section-heading
+    title="Contacto"
+    icon="terminal"
+    index="04"
+    kicker="Canal de transmisión"
+  ></app-section-heading>
+
+  <div class="contact-window tech-panel relative overflow-hidden">
+    <div
+      class="tech-grid pointer-events-none absolute inset-0 opacity-40"
+      aria-hidden="true"
+    ></div>
+
+    <!-- Barra de la terminal -->
+    <div
+      class="relative flex items-center justify-between gap-3 border-b border-ink/15 bg-base/60 px-4 py-2.5 font-mono text-[8px] tracking-[0.18em] text-muted uppercase sm:text-[9px]"
+    >
+      <span class="flex min-w-0 items-center gap-2.5">
+        <span class="flex shrink-0 gap-1" aria-hidden="true">
+          <span class="size-1.5 rounded-full bg-polymer/70"></span>
+          <span class="size-1.5 rounded-full bg-gold/50"></span>
+          <span class="size-1.5 rounded-full bg-ink/25"></span>
+        </span>
+        <span class="truncate text-ink/70">contacto.sh</span>
+      </span>
+      <span class="hidden shrink-0 text-muted/60 md:inline">~/bastian/clavijo</span>
+      <span class="flex shrink-0 items-center gap-1.5 text-polymer">
+        <span
+          class="size-1.5 bg-emerald-500 shadow-[0_0_8px_#10b981]"
+          aria-hidden="true"
+        ></span>
+        En línea
+      </span>
+    </div>
+
+    <div class="relative grid lg:grid-cols-[minmax(0,1fr)_22rem]">
+      <!-- Columna principal -->
+      <div class="p-5 sm:p-7 md:p-10">
+        <p class="font-mono text-[9px] tracking-[0.14em] text-muted sm:text-[10px]">
+          <span class="text-polymer">$</span> ./contactar.sh --canal=email
+          <span class="contact-caret text-polymer" aria-hidden="true">_</span>
+        </p>
+
+        <h3
+          class="mt-5 max-w-xl font-display text-3xl leading-[0.95] text-ink uppercase sm:text-4xl md:text-5xl"
+        >
+          Hablemos de tu próximo
+          <span class="text-glow text-polymer">proyecto</span>
+        </h3>
+
+        <p class="mt-5 max-w-xl text-sm leading-relaxed text-ink/75 sm:text-[1rem]">
+          ¿Tienes una idea, un desafío técnico o una oportunidad? Estoy disponible
+          para conversar y ver cómo podemos construir algo funcional, limpio y bien
+          pensado.
+        </p>
+
+        <a
+          class="contact-email group mt-7 inline-flex max-w-full items-center gap-3 border-b border-polymer/40 pb-1 font-mono text-sm tracking-[0.02em] text-polymer transition hover:border-polymer sm:text-[1rem] md:text-lg"
+          [href]="'mailto:' + email"
+        >
+          <app-icon icon="mail" class="size-4 shrink-0"></app-icon>
+          <span class="break-all">{{ email }}</span>
+          <app-icon
+            icon="arrow-up-right"
+            class="size-4 shrink-0 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
+          ></app-icon>
+        </a>
+
+        <div class="mt-7 flex flex-wrap items-center gap-2">
+          <button
+            type="button"
+            class="inline-flex items-center gap-2 border border-polymer/40 bg-polymer/10 px-3 py-2 font-mono text-[8px] tracking-[0.16em] text-polymer uppercase transition duration-300 hover:border-polymer hover:bg-polymer hover:text-[#040805]"
+            [attr.aria-label]="'Copiar correo ' + email"
+            (click)="copyEmail()"
+          >
+            <app-icon [icon]="copied() ? 'check' : 'copy'" class="size-3.5"></app-icon>
+            {{ copied() ? 'Copiado' : 'Copiar correo' }}
+          </button>
+
+          @for (channel of channels; track channel.label) {
+            <a
+              class="group inline-flex items-center gap-2 border border-ink/20 bg-panel/60 px-3 py-2 font-mono text-[8px] tracking-[0.16em] text-muted uppercase transition duration-300 hover:border-polymer/60 hover:bg-polymer/10 hover:text-polymer"
+              [href]="channel.href"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <app-icon [icon]="channel.icon" class="size-3.5"></app-icon>
+              {{ channel.label }}
+              <app-icon
+                icon="arrow-up-right"
+                class="size-3 opacity-50 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
+              ></app-icon>
+            </a>
+          }
+
+          <span class="sr-only" aria-live="polite">
+            {{ copied() ? 'Correo copiado al portapapeles' : '' }}
+          </span>
+        </div>
+      </div>
+
+      <!-- Panel de estado del canal -->
+      <aside
+        class="relative border-t border-ink/15 bg-base/55 p-5 font-mono sm:p-7 lg:border-t-0 lg:border-l"
+      >
+        <div
+          class="flex items-center justify-between gap-2 text-[8px] tracking-[0.2em] uppercase"
+        >
+          <span class="tech-label">Handshake</span>
+          <span class="text-polymer">200 OK</span>
+        </div>
+
+        <dl class="mt-5 text-[9px] tracking-[0.14em] uppercase">
+          <div
+            class="flex items-center justify-between gap-3 border-b border-dashed border-ink/15 py-2.5"
+          >
+            <dt class="text-muted">canal</dt>
+            <dd class="text-ink/80">correo / linkedin</dd>
+          </div>
+          <div
+            class="flex items-center justify-between gap-3 border-b border-dashed border-ink/15 py-2.5"
+          >
+            <dt class="text-muted">base</dt>
+            <dd class="text-ink/80">Chile · Remoto</dd>
+          </div>
+          <div
+            class="flex items-center justify-between gap-3 border-b border-dashed border-ink/15 py-2.5"
+          >
+            <dt class="text-muted">foco</dt>
+            <dd class="text-ink/80">Full Stack</dd>
+          </div>
+          <div class="flex items-center justify-between gap-3 py-2.5">
+            <dt class="text-muted">estado</dt>
+            <dd class="flex items-center gap-1.5 text-polymer">
+              <span class="size-1 bg-emerald-500" aria-hidden="true"></span>
+              Disponible
+            </dd>
+          </div>
+        </dl>
+
+        <div class="mt-6 border border-polymer/20 bg-polymer/5 p-3">
+          <p class="text-[8px] tracking-[0.2em] text-polymer uppercase">&gt;_ input</p>
+          <p class="mt-2 text-[10px] leading-relaxed text-ink/75">
+            Abierto a oportunidades de desarrollo full stack, frontend o datos.
+          </p>
+        </div>
+
+        <div
+          class="mt-6 flex items-center justify-between gap-3 text-[8px] tracking-[0.18em] text-muted/70 uppercase"
+        >
+          <span>EOF</span>
+          <span>SEC // 3826</span>
+        </div>
+      </aside>
+    </div>
+
+    <div
+      class="relative flex flex-wrap items-center justify-between gap-2 border-t border-ink/15 bg-base/40 px-4 py-2 font-mono text-[7px] tracking-[0.2em] text-muted/70 uppercase"
+    >
+      <span>autenticación :: operador verificado</span>
+      <span class="hidden sm:inline">canal cifrado // fin de transmisión</span>
+      <span class="text-polymer">// abierto</span>
+    </div>
+  </div>
+</app-section-container>

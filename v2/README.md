@@ -17,7 +17,7 @@ npm run test:ci   # Vitest una sola vez
 
 | Ruta | Descripción |
 | --- | --- |
-| `/` | Hero, experiencia laboral y acerca de |
+| `/` | Hero, experiencia laboral, acerca de y contacto |
 | `/scramble-demo` | Demo del componente `ScrambleText` |
 
 La navegación interna usa `routerLink` con fragmentos (`/#experiencia`) y
@@ -60,7 +60,8 @@ src/app/
     │       ├── hero/
     │       ├── experience/
     │       ├── experience-item/
-    │       └── about/
+    │       ├── about/
+    │       └── contact/
     └── scramble-demo/
         ├── scramble-demo.module.ts
         ├── scramble-demo-routing.module.ts
@@ -92,6 +93,7 @@ src/app/
 - Todos los componentes usan `ChangeDetectionStrategy.OnPush`.
 - TypeScript y las plantillas se compilan en modo estricto (`strict` y `strictTemplates`).
 - Los iconos se centralizan en `IconComponent`; los encabezados de sección en `SectionHeadingComponent`.
+- Evita `text-base`: como la paleta define `base` como color, esa utilidad se resuelve como color de texto y no como tamaño. Usa `text-[1rem]` o un breakpoint explícito.
 
 ## ScrambleText
 
@@ -152,6 +154,15 @@ La interfaz sigue una dirección retro-futurista tipo terminal Matrix: negro
 verdoso, verde neón, menta y teal. El loader de arranque mantiene la misma
 estética de terminal oscura e incluye una secuencia de arranque escalonada, un
 barrido CRT y una barra de progreso con brillo.
+
+### Secciones del home
+
+- **Experiencia** se presenta como un registro de operaciones: barra tipo `grep`,
+  entradas `REG-01` y viñetas estilo diff con el stack de cada cargo.
+- **Acerca de** combina una ficha de identificación, el panel de stack y un editor
+  de código `perfil.ts` con la bio del autor.
+- **Contacto** es una ventana de terminal con el correo copiable, enlaces a
+  LinkedIn y GitHub, y un panel de estado `200 OK`.
 
 ### Tipografías
 

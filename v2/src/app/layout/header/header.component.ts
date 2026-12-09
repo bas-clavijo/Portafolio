@@ -29,11 +29,7 @@ export class HeaderComponent implements AfterViewInit {
   protected readonly navItems: readonly NavItem[] = [
     { title: 'Experiencia', label: 'experiencia', fragment: 'experiencia' },
     { title: 'Acerca de', label: 'acercade', fragment: 'acercade' },
-    {
-      title: 'Contacto',
-      label: 'contacto',
-      href: 'mailto:bas.clavijo@gmail.com',
-    },
+    { title: 'Contacto', label: 'contacto', fragment: 'contacto' },
   ];
 
   protected readonly activeSection = signal<string | null>(null);
